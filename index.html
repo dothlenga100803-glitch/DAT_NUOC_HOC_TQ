@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đất Nước Trung Quốc Học - Giáo Trình Hiểu Sâu & Thi Mô Phỏng</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans SC cho tiếng Trung sắc nét -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc;
+        }
+        .zh-text {
+            font-family: 'Noto Sans SC', 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-red-800 via-red-700 to-amber-700 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('home')">
+                <div class="bg-amber-400 text-red-900 p-2 rounded-xl font-bold text-lg shadow-inner">
+                    中
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight">Đất Nước Trung Quốc Học</h1>
+                    <p class="text-xs text-red-100 hidden sm:block">Bám sát Giáo trình ĐHQG TP.HCM & Phòng thi mô phỏng</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center space-x-1 sm:space-x-2">
+                <button onclick="switchView('home')" id="nav-home" class="px-3 py-2 rounded-lg text-sm font-medium bg-white/20 text-white transition flex items-center gap-1.5">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Trang chủ</span>
+                </button>
+                <button onclick="switchView('knowledge')" id="nav-knowledge" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 text-red-50 transition flex items-center gap-1.5">
+                    <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                    <span>Giáo trình song ngữ</span>
+                </button>
+                <button onclick="startStudyMode('all')" id="nav-study" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 text-red-50 transition flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                    <span>Luyện đề</span>
+                </button>
+                <button onclick="openExamSetup()" id="nav-exam" class="px-3 py-2 rounded-lg text-sm font-medium bg-amber-400 text-red-950 hover:bg-amber-300 shadow-sm transition flex items-center gap-1.5 font-semibold">
+                    <i data-lucide="timer" class="w-4 h-4"></i>
+                    <span>Phòng thi</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- VIEW 1: HOME / DASHBOARD -->
+        <div id="view-home" class="space-y-8 animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80 relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-64 h-64 bg-red-50 rounded-full -mr-20 -mt-20 opacity-60 pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 mb-4">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Đối chiếu chuẩn Giáo trình 《中国概况》 (ĐHQG TP.HCM)
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Nắm vững từ khóa tiếng Trung – Hiểu sâu bản chất giáo trình</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                        Toàn bộ phần <strong>Giáo trình song ngữ</strong> và <strong>Giải thích đáp án</strong> đã được đối chiếu trực tiếp với sách <em>Giáo trình Đất nước học Trung Quốc (中国概况)</em>, đi kèm thuật ngữ <strong>Tiếng Việt (<span class="zh-text font-bold text-red-800">Tiếng Trung in đậm</span>)</strong> để bạn nhận diện ngay đáp án trong phòng thi.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchView('knowledge')" class="px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2">
+                            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                            Đọc Giáo Trình Song Ngữ (7 Chương)
+                        </button>
+                        <button onclick="openExamSetup()" class="px-6 py-3 bg-amber-400 hover:bg-amber-300 text-red-950 font-bold rounded-xl shadow-sm transition flex items-center gap-2">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            Vào Phòng Thi Mô Phỏng
+                        </button>
+                        <button onclick="startStudyMode('all')" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl transition flex items-center gap-2">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                            Ngân hàng 124 câu
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats & Categories Grid -->
+            <div>
+                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i data-lucide="grid" class="w-5 h-5 text-red-700"></i>
+                    Luyện tập theo từng dạng bài trong đề cương
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Part 1 -->
+                    <div onclick="startStudyMode('tf')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-red-400 hover:shadow-md transition cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg">Câu 1 – 30</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1">Phần 1: Đúng / Sai (<span class="zh-text">判断题</span>)</h4>
+                        <p class="text-xs text-slate-500 mb-3">30 câu đối chiếu số liệu và sự kiện trong giáo trình.</p>
+                        <span class="text-xs font-semibold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Bắt đầu ôn <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Part 2 -->
+                    <div onclick="startStudyMode('mc')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-red-400 hover:shadow-md transition cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                                <i data-lucide="list-checks" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg">Câu 31 – 85</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1">Phần 2: Trắc nghiệm (<span class="zh-text">选择题</span>)</h4>
+                        <p class="text-xs text-slate-500 mb-3">55 câu trắc nghiệm 4 đáp án A, B, C, D trọng tâm.</p>
+                        <span class="text-xs font-semibold text-emerald-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Bắt đầu ôn <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Part 3 -->
+                    <div onclick="startStudyMode('match')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-red-400 hover:shadow-md transition cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition">
+                                <i data-lucide="git-merge" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg">Câu 86 – 115</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1">Phần 3: Nối cột (<span class="zh-text">连线题</span>)</h4>
+                        <p class="text-xs text-slate-500 mb-3">27 bài nối cột ghép đôi kiến thức (đã lọc 3 câu trống).</p>
+                        <span class="text-xs font-semibold text-amber-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Bắt đầu ôn <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Part 4 -->
+                    <div onclick="startStudyMode('fill')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-red-400 hover:shadow-md transition cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition">
+                                <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg">Câu 116 – 127</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1">Phần 4: Điền khuyết (<span class="zh-text">填空题</span>)</h4>
+                        <p class="text-xs text-slate-500 mb-3">12 câu điền từ khóa chính xác (có hỗ trợ gợi ý chọn từ).</p>
+                        <span class="text-xs font-semibold text-purple-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Bắt đầu ôn <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saved Mistakes Section (if any) -->
+            <div id="mistakes-card" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-amber-100 text-amber-700 rounded-xl">
+                        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-amber-950">Sổ tay câu hay sai (<span id="mistake-count">0</span> câu)</h4>
+                        <p class="text-xs text-amber-800">Ôn lại các câu bạn đã làm sai trong các lần luyện tập và thi thử trước.</p>
+                    </div>
+                </div>
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <button onclick="startStudyMode('mistakes')" class="flex-1 sm:flex-none px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold rounded-xl transition">
+                        Ôn câu sai ngay
+                    </button>
+                    <button onclick="clearMistakes()" class="px-3 py-2 bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 text-sm font-medium rounded-xl transition" title="Xóa lịch sử câu sai">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 1.5: DEEP UNDERSTANDING LECTURES (GIÁO TRÌNH HIỂU SÂU SONG NGỮ) -->
+        <div id="view-knowledge" class="hidden space-y-6 animate-fade-in">
+            <!-- Header & Search -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 mb-2">
+                            <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i> Đối chiếu chuẩn Giáo trình Đất nước học Trung Quốc (《中国概况》)
+                        </span>
+                        <h2 class="text-2xl font-bold text-slate-900">Giáo Trình Song Ngữ: Hiểu Bản Chất & Từ Khóa Đề Thi</h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Mọi khái niệm đều có giải thích tiếng Việt kèm theo từ khóa <strong>(<span class="zh-text font-bold text-red-800">chữ Hán in đậm</span>)</strong> trích trực tiếp từ giáo trình để bạn tra cứu và làm bài thi chính xác tuyệt đối.
+                        </p>
+                    </div>
+                    <div class="relative w-full md:w-80">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                        <input type="text" id="knowledge-search" oninput="filterKnowledge()" placeholder="Tìm kiến thức (VD: Khổng Tử, 孔子, 三级阶梯...)" 
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:border-red-600 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Chapter Selector Pills -->
+                <div id="knowledge-tabs" class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-100">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Lecture Chapters Content -->
+            <div id="knowledge-content" class="space-y-8">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+
+        <!-- VIEW 2: STUDY / EXAM WORKSPACE -->
+        <div id="view-workspace" class="hidden">
+            <!-- Top Control Bar -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="confirmExitWorkspace()" class="p-2 hover:bg-slate-100 rounded-xl text-slate-600 transition" title="Quay lại">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="mode-badge" class="px-2.5 py-0.5 text-xs font-bold rounded-md bg-blue-100 text-blue-800">CHẾ ĐỘ ÔN TẬP</span>
+                            <h2 id="workspace-title" class="font-bold text-slate-900 text-sm sm:text-base">Toàn bộ đề cương</h2>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Đã trả lời: <span id="answered-count" class="font-bold text-slate-800">0</span> / <span id="total-count">0</span> câu
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timer & Actions -->
+                <div class="flex items-center gap-3 ml-auto">
+                    <div id="study-tools" class="flex items-center gap-2">
+                        <label class="flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-xl cursor-pointer select-none">
+                            <input type="checkbox" id="instant-feedback-toggle" checked onchange="toggleInstantFeedback()" class="rounded text-red-600 focus:ring-red-500">
+                            <span>Hiện đáp án ngay</span>
+                        </label>
+                    </div>
+
+                    <div id="exam-timer-box" class="hidden items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-3.5 py-1.5 rounded-xl font-mono font-bold text-base sm:text-lg">
+                        <i data-lucide="clock" class="w-4 h-4 animate-pulse"></i>
+                        <span id="timer-display">45:00</span>
+                    </div>
+
+                    <button id="submit-exam-btn" onclick="openConfirmSubmitModal()" class="hidden px-4 py-2 bg-red-700 hover:bg-red-800 text-white text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-1.5">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Nộp bài</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Two-Column Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Column: Question Card (8 cols) -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div id="question-container" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 min-h-[380px] flex flex-col justify-between">
+                        <!-- Dynamic Question Content Injected Here -->
+                    </div>
+
+                    <!-- Bottom Navigation Buttons -->
+                    <div class="flex items-center justify-between gap-3">
+                        <button id="prev-btn" onclick="navigateQuestion(-1)" class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold rounded-xl text-sm flex items-center gap-1.5 transition shadow-sm">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i> Câu trước
+                        </button>
+
+                        <button id="flag-btn" onclick="toggleFlagCurrent()" class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-amber-50 text-slate-700 font-medium rounded-xl text-sm flex items-center gap-1.5 transition shadow-sm">
+                            <i data-lucide="flag" class="w-4 h-4"></i> <span id="flag-btn-text">Đánh dấu xem lại</span>
+                        </button>
+
+                        <button id="next-btn" onclick="navigateQuestion(1)" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold rounded-xl text-sm flex items-center gap-1.5 transition shadow-sm">
+                            Câu tiếp <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Question Palette / Map (4 cols) -->
+                <div class="lg:col-span-4 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:sticky lg:top-20">
+                    <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-100">
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                            <i data-lucide="layout-grid" class="w-4 h-4 text-red-700"></i> Danh sách câu hỏi
+                        </h3>
+                        <div class="flex items-center gap-2 text-[11px] text-slate-500">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Đúng/Đã làm</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Cờ</span>
+                        </div>
+                    </div>
+
+                    <div id="question-palette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 max-h-[340px] overflow-y-auto pr-1">
+                        <!-- Palette buttons generated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: EXAM RESULT SUMMARY -->
+        <div id="view-result" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 text-center">
+                <div id="result-icon-badge" class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+                    <i data-lucide="award" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">Kết Quả Bài Thi Mô Phỏng</h2>
+                <p id="result-subtitle" class="text-slate-500 text-sm mb-6">Hoàn thành bài kiểm tra kiến thức Đất Nước Trung Quốc Học</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto mb-8">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                        <div class="text-xs text-slate-500 font-medium mb-1">Điểm hệ 10</div>
+                        <div id="res-score" class="text-2xl sm:text-3xl font-extrabold text-red-700">8.5</div>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200/70">
+                        <div class="text-xs text-emerald-700 font-medium mb-1">Số câu đúng</div>
+                        <div id="res-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">34/40</div>
+                    </div>
+                    <div class="bg-rose-50 p-4 rounded-2xl border border-rose-200/70">
+                        <div class="text-xs text-rose-700 font-medium mb-1">Số câu sai</div>
+                        <div id="res-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-700">6</div>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-2xl border border-blue-200/70">
+                        <div class="text-xs text-blue-700 font-medium mb-1">Thời gian làm</div>
+                        <div id="res-time" class="text-xl sm:text-2xl font-extrabold text-blue-700 mt-1">18:24</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="reviewExamAnswers()" class="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Xem chi tiết bài làm & Đáp án
+                    </button>
+                    <button onclick="openExamSetup()" class="px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-semibold rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Thi đề khác
+                    </button>
+                    <button onclick="switchView('home')" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl transition">
+                        Về trang chủ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL 1: EXAM SETUP -->
+    <div id="modal-exam-setup" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 animate-fade-in">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 bg-red-100 text-red-700 rounded-xl">
+                        <i data-lucide="sliders" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">Cấu hình Phòng Thi</h3>
+                </div>
+                <button onclick="closeModal('modal-exam-setup')" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Chọn cấu trúc đề thi</label>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <label class="flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 has-[:checked]:border-red-600 has-[:checked]:bg-red-50/40">
+                            <input type="radio" name="exam-preset" value="standard" checked class="w-4 h-4 text-red-600 focus:ring-red-500">
+                            <div class="ml-3">
+                                <div class="text-sm font-bold text-slate-900">Đề thi Chuẩn Tổng Hợp (40 câu - 45 phút)</div>
+                                <div class="text-xs text-slate-500">10 Đúng/Sai + 20 Trắc nghiệm + 6 Nối cột + 4 Điền khuyết</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 has-[:checked]:border-red-600 has-[:checked]:bg-red-50/40">
+                            <input type="radio" name="exam-preset" value="quick" class="w-4 h-4 text-red-600 focus:ring-red-500">
+                            <div class="ml-3">
+                                <div class="text-sm font-bold text-slate-900">Thi nhanh 15 phút (20 câu ngẫu nhiên)</div>
+                                <div class="text-xs text-slate-500">Trộn ngẫu nhiên từ tất cả các dạng bài trong đề cương</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 has-[:checked]:border-red-600 has-[:checked]:bg-red-50/40">
+                            <input type="radio" name="exam-preset" value="full" class="w-4 h-4 text-red-600 focus:ring-red-500">
+                            <div class="ml-3">
+                                <div class="text-sm font-bold text-slate-900">Thử thách Toàn bộ Đề cương (124 câu - 90 phút)</div>
+                                <div class="text-xs text-slate-500">Kiểm tra toàn diện 100% kiến thức môn học</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+                    <span class="text-sm font-medium text-slate-700">Xáo trộn thứ tự câu hỏi</span>
+                    <input type="checkbox" id="shuffle-questions" checked class="w-4 h-4 rounded text-red-600 focus:ring-red-500">
+                </div>
+            </div>
+
+            <div class="mt-6 flex gap-3">
+                <button onclick="closeModal('modal-exam-setup')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">
+                    Hủy
+                </button>
+                <button onclick="startSimulatedExam()" class="flex-1 py-2.5 bg-red-700 hover:bg-red-800 text-white font-bold rounded-xl text-sm shadow-md transition">
+                    Bắt đầu tính giờ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CONFIRM SUBMIT / EXIT -->
+    <div id="modal-confirm" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">Xác nhận nộp bài?</h3>
+            <p id="confirm-message" class="text-sm text-slate-600 mb-6">Bạn có chắc chắn muốn nộp bài thi ngay bây giờ không?</p>
+            <div class="flex justify-end gap-2.5">
+                <button onclick="closeModal('modal-confirm')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">
+                    Quay lại
+                </button>
+                <button id="confirm-ok-btn" class="px-5 py-2 bg-red-700 hover:bg-red-800 text-white font-semibold rounded-xl text-sm transition">
+                    Đồng ý
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            Học phần <span class="font-semibold text-slate-700">Đất Nước Trung Quốc Học</span> • Đối chiếu chuẩn Giáo trình 《中国概况》 (ĐHQG TP.HCM) & Ngân hàng 127 câu đề cương.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC & QUESTION BANK -->
+    <script>
+        /**
+         * NGÂN HÀNG DỮ LIỆU ĐẦY ĐỦ TỪ ĐỀ CƯƠNG (CÂU 1 - 127)
+         * Đối chiếu sát sao Giáo trình Đất nước học Trung Quốc (《中国概况》 - ĐHQG TP.HCM)
+         * Quy cách ghi chú: Tiếng Việt (Tiếng Trung in đậm)
+         */
+        const QUESTION_BANK = [
+            // ================= PHẦN 1: ĐÚNG / SAI (1 - 30) =================
+            { id: 1, type: 'tf', q: '中国大陆面积大约960万平方公里，仅次于俄罗斯和加拿大，是世界第三大国。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Tr.21]: Diện tích đất liền Trung Quốc đạt <strong>9,6 triệu km² (<span class="zh-text">960万平方公里</span>)</strong>, chỉ đứng sau <strong>Nga (<span class="zh-text">俄罗斯</span>)</strong> và <strong>Canada (<span class="zh-text">加拿大</span>)</strong>, đứng đầu châu Á và <strong>thứ ba thế giới (<span class="zh-text">世界第三位</span>)</strong>.' },
+            { id: 2, type: 'tf', q: '中国从南到北分布着赤道带、热带、亚热带、暖温带五个温度带。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.27]: Từ Nam lên Bắc Trung Quốc trải qua 5 đới khí hậu là: <strong>Nhiệt đới (<span class="zh-text">热带</span>)</strong>, <strong>Á nhiệt đới (<span class="zh-text">亚热带</span>)</strong>, <strong>Ôn đới ấm (<span class="zh-text">暖温带</span>)</strong>, <strong>Ôn đới (<span class="zh-text">温带/中温带</span>)</strong> và <strong>Á hàn đới (<span class="zh-text">亚寒带/寒温带</span>)</strong> — hoàn toàn không có <strong>đới xích đạo (<span class="zh-text">赤道带</span>)</strong>.' },
+            { id: 3, type: 'tf', q: '中国有许多大江大河，其中最长的河是长江，全长6300公里，是世界上第三大河。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Tr.23-24]: Con sông lớn nhất Trung Quốc là <strong>sông Trường Giang (<span class="zh-text">长江</span>)</strong>, dài <strong>6.300 km (<span class="zh-text">6300公里</span>)</strong>, đứng đầu châu Á và là <strong>con sông lớn thứ 3 thế giới (<span class="zh-text">世界第三位</span>)</strong>.' },
+            { id: 4, type: 'tf', q: '中国古代历史从大约170万年前的元谋人开始，到1840年的鸦片战争前为止，是中国原始社会、奴隶社会和封建社会的历史。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Tr.41]: Lịch sử cổ đại bắt đầu từ <strong>người Nguyên Mưu (<span class="zh-text">元谋人</span>)</strong> khoảng 1,7 triệu năm trước đến trước <strong>Chiến tranh Nha phiến năm 1840 (<span class="zh-text">1840年鸦片战争</span>)</strong>, trải qua <strong>xã hội nguyên thủy (<span class="zh-text">原始社会</span>)</strong>, <strong>xã hội nô lệ (<span class="zh-text">奴隶社会</span>)</strong> và <strong>xã hội phong kiến (<span class="zh-text">封建社会</span>)</strong>.' },
+            { id: 5, type: 'tf', q: '中国奴隶社会从夏朝开始，到春秋战国时期为止。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.43-44]: Xã hội nô lệ bắt đầu từ <strong>nhà Hạ (<span class="zh-text">夏朝</span>)</strong> (~TK 21 TCN) đến năm 771 TCN, tức kết thúc vào <strong>thời Xuân Thu (<span class="zh-text">春秋时期</span>)</strong>, không bao gồm thời Chiến Quốc.' },
+            { id: 6, type: 'tf', q: '中国封建社会从春秋战国开始到清鸦片战争前为止。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.44]: Theo phân kỳ đề cương, xã hội phong kiến Trung Quốc bắt đầu từ <strong>thời Chiến Quốc (<span class="zh-text">战国时期</span>)</strong> cho đến trước Chiến tranh Nha phiến năm 1840.' },
+            { id: 7, type: 'tf', q: '中国近代史前期从1840年鸦片战争开始，到1919年五四运动前为止。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Tr.51]: Giai đoạn 1840 (<strong>Chiến tranh Nha phiến <span class="zh-text">鸦片战争</span></strong>) đến trước 1919 (<strong>Phong trào Ngũ Tứ <span class="zh-text">五四运动</span></strong>) là thời kỳ <strong>xã hội nửa thuộc địa nửa phong kiến (<span class="zh-text">半殖民地半封建社会</span>)</strong>.' },
+            { id: 8, type: 'tf', q: '中国近代史后期从1919年五四运动开始，到1949年中华人民共和国成立前为止。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Tr.56-58]: Từ <strong>Phong trào Ngũ Tứ (<span class="zh-text">五四运动</span>)</strong> năm 1919 đến trước năm 1949 là giai đoạn <strong>Cách mạng dân chủ mới (<span class="zh-text">新民主主义革命时期</span>)</strong>.' },
+            { id: 9, type: 'tf', q: '1949年10月10日，宣告中华人民共和国成立，标志着中国现代史开始，中国从此进入社会主义社会时期。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.60]: Ngày tuyên bố thành lập nước <strong>Cộng hòa Nhân dân Trung Hoa (<span class="zh-text">中华人民共和国</span>)</strong> là ngày <strong>01/10/1949 (<span class="zh-text">1949年10月1日</span>)</strong>, không phải ngày 10/10.' },
+            { id: 10, type: 'tf', q: '中国现有34个省级行政区，包括23个省、5个自治区、4个直辖市和香港、澳门两个特别行政区。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Tr.31-34]: Tổng cộng có <strong>34 đơn vị hành chính cấp tỉnh (<span class="zh-text">34个省级行政区</span>)</strong>: <strong>23 tỉnh (<span class="zh-text">23个省</span>)</strong>, <strong>5 khu tự trị (<span class="zh-text">5个自治区</span>)</strong>, <strong>4 thành phố trực thuộc trung ương (<span class="zh-text">4个直辖市</span>)</strong> và <strong>2 đặc khu hành chính (<span class="zh-text">2个特别行政区</span>)</strong>.' },
+            { id: 11, type: 'tf', q: '香港特别行政区和澳门直辖市政区属于中央政府直接管辖的一级地方政府。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.32]: Tên gọi chính thức của Ma Cao là <strong>Đặc khu hành chính Ma Cao (<span class="zh-text">澳门特别行政区</span>)</strong>, không phải "澳门直辖市政区".' },
+            { id: 12, type: 'tf', q: '直辖市是直属中央政府管理的行政区，是国家二级行政区。直辖市下辖区和县。中国现有四个直辖市：北京、上海、天津、重庆。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.31]: Thành phố trực thuộc trung ương là <strong>đơn vị hành chính cấp một của quốc gia (<span class="zh-text">国家一级行政区</span>)</strong> (cấp tỉnh), gồm 4 thành phố: <strong>Bắc Kinh (<span class="zh-text">北京</span>)</strong>, <strong>Thượng Hải (<span class="zh-text">上海</span>)</strong>, <strong>Thiên Tân (<span class="zh-text">天津</span>)</strong> và <strong>Trùng Khánh (<span class="zh-text">重庆</span>)</strong>.' },
+            { id: 13, type: 'tf', q: '中国传统文化思想是中华民族各种文化精神的统一体。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Chương 8]: Tư tưởng văn hóa truyền thống Trung Quốc là thể thống nhất của các tinh thần văn hóa <strong>dân tộc Trung Hoa (<span class="zh-text">中华民族</span>)</strong>.' },
+            { id: 14, type: 'tf', q: '道家、佛家是中国传统思想体系的基本构成要素，它们有着完善的传授体系、丰富的论著和理论，对后人有重大影响。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.171]: Hệ thống tư tưởng truyền thống cơ bản của Trung Quốc phải bao gồm đủ 3 nhà: <strong>Nho gia, Đạo gia và Phật gia (<span class="zh-text">儒家、道家、佛家</span>)</strong>.' },
+            { id: 15, type: 'tf', q: '道教文化在中国历史上影响最大、延续时间最长，是中国传统思想文化的主体。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.171]: <strong>Văn hóa Nho gia (<span class="zh-text">儒家文化</span>)</strong> mới là dòng tư tưởng ảnh hưởng lớn nhất, lâu đời nhất và là <strong>chủ thể của văn hóa truyền thống (<span class="zh-text">传统思想文化的主体</span>)</strong>.' },
+            { id: 16, type: 'tf', q: '中国的传统思想以儒、佛、道三家为主，其他各家思想流派百花齐放、百家争鸣。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Tr.44 & 171]: Lấy ba nhà <strong>Nho - Phật - Đạo (<span class="zh-text">儒、佛、道三家</span>)</strong> làm chủ đạo, cùng cục diện <strong>Trăm nhà đua tiếng (<span class="zh-text">百家争鸣</span>)</strong>.' },
+            { id: 17, type: 'tf', q: '李白(701-762年)被人们尊称为“诗仙”，他的诗歌豪放飘逸、想象奇特，极具浪漫主义色彩。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Chương 10]: <strong>Lý Bạch (<span class="zh-text">李白</span>)</strong> được tôn xưng là <strong>"Thi tiên" (<span class="zh-text">诗仙</span>)</strong>, đại diện tiêu biểu cho trường phái <strong>thơ lãng mạn (<span class="zh-text">浪漫主义</span>)</strong> đời Đường.' },
+            { id: 18, type: 'tf', q: '白居易(772-846年)是继杜甫之后又一位杰出的浪漫主义诗人。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Chương 10]: <strong>Bạch Cư Dị (<span class="zh-text">白居易</span>)</strong> tiếp nối <strong>Đỗ Phủ (<span class="zh-text">杜甫</span>)</strong> là nhà thơ <strong>hiện thực (<span class="zh-text">现实主义诗人</span>)</strong> kiệt xuất, không phải nhà thơ lãng mạn.' },
+            { id: 19, type: 'tf', q: '中国现有人口排名前三位的省份为广东省、山东省、河南省。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Tr.33-34]: Ba tỉnh đông dân nhất Trung Quốc là <strong>Quảng Đông (<span class="zh-text">广东省</span>)</strong>, <strong>Sơn Đông (<span class="zh-text">山东省</span>)</strong> và <strong>Hà Nam (<span class="zh-text">河南省</span>)</strong>.' },
+            { id: 20, type: 'tf', q: '中国的计划生育政策也是独生子女政策。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.78-79]: <strong>Chính sách kế hoạch hóa gia đình (<span class="zh-text">计划生育政策</span>)</strong> bao gồm 4 nội dung (kết hôn muộn, sinh muộn, sinh ít, ưu sinh) và cho phép ngoại lệ (nông thôn, dân tộc thiểu số, sau này mở rộng 2 con), không đồng nhất hoàn toàn với <strong>chính sách con một (<span class="zh-text">独生子女政策</span>)</strong>.' },
+            { id: 21, type: 'tf', q: '中国是一个统一的多民族国家，由汉族和56个少数民族组成。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.81]: Trung Quốc có tổng cộng <strong>56 dân tộc (<span class="zh-text">56个民族</span>)</strong>, bao gồm <strong>dân tộc Hán (<span class="zh-text">汉族</span>)</strong> và <strong>55 dân tộc thiểu số (<span class="zh-text">55个少数民族</span>)</strong>.' },
+            { id: 22, type: 'tf', q: '书院是一种特殊的私学组织，多由官民合办，起源于唐代，盛行于宋代。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Tr.143-145]: <strong>Thư viện (<span class="zh-text">书院</span>)</strong> là tổ chức tư học đặc biệt, khởi nguồn từ <strong>đời Đường (<span class="zh-text">唐代</span>)</strong> và cực thịnh vào <strong>đời Tống (<span class="zh-text">宋代</span>)</strong>.' },
+            { id: 23, type: 'tf', q: '1902年，中华民国诞生一个月后成立了中央人民政府教育部。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.148]: <strong>Bộ Giáo dục Chính phủ Nhân dân Trung ương (<span class="zh-text">中央人民政府教育部</span>)</strong> được thành lập vào năm <strong>1949 (<span class="zh-text">1949年</span>)</strong> (1 tháng sau khi nước CHND Trung Hoa ra đời).' },
+            { id: 24, type: 'tf', q: '高考指高等教育入学考试，是考生选择大学和进入大学的资格标准。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Tr.158 & 164]: <strong>Cao khảo (<span class="zh-text">高考</span>)</strong> là <strong>kỳ thi tuyển sinh đại học (<span class="zh-text">高等教育入学考试</span>)</strong> toàn quốc của Trung Quốc.' },
+            { id: 25, type: 'tf', q: '1996年，中国的钢产量第一次超过1亿吨，成为世界第二产钢大国。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.127]: Năm 1996 sản lượng thép vượt 100 triệu tấn và vươn lên trở thành <strong>quốc gia sản xuất thép đứng thứ nhất thế giới (<span class="zh-text">世界第一产钢大国</span>)</strong>.' },
+            { id: 26, type: 'tf', q: '从清宣统二年(1911)开始，香港开通了中国第一条地铁线路。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Chương 13]: Tuyến tàu điện ngầm đầu tiên của Trung Quốc là ở <strong>Bắc Kinh (<span class="zh-text">北京</span>)</strong> (khai thông năm 1969), không phải ở Hồng Kông năm 1911.' },
+            { id: 27, type: 'tf', q: '上海地铁第一条线路上海地铁1号线于1993年5月28日正式运营，使上海成为中国内地第三座开通地铁的城市。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Chương 13]: Tuyến metro số 1 Thượng Hải vận hành ngày <strong>28/5/1993 (<span class="zh-text">1993年5月28日</span>)</strong>, đưa <strong>Thượng Hải (<span class="zh-text">上海</span>)</strong> thành thành phố thứ 3 ở Trung Quốc đại lục có tàu điện ngầm (sau Bắc Kinh và Thiên Tân).' },
+            { id: 28, type: 'tf', q: '丝绸的发明促进了中国和世界各国的友好往来。', ans: 'A', note: '<strong>Đúng (<span class="zh-text">对</span>)</strong> — [Giáo trình Chương 9]: Phát minh ra <strong>tơ lụa (<span class="zh-text">丝绸</span>)</strong> mở ra <strong>Con đường tơ lụa (<span class="zh-text">丝绸之路</span>)</strong>, thúc đẩy giao lưu hữu nghị giữa Trung Quốc và thế giới.' },
+            { id: 29, type: 'tf', q: '秦始皇墓兵马俑坑，位于江西省西安市附近，建于公元前3世纪。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.45-46]: Thành phố Tây An (<span class="zh-text">西安市</span>) là thủ phủ của <strong>tỉnh Thiểm Tây (<span class="zh-text">陕西省</span>)</strong>, không phải <strong>tỉnh Giang Tây (<span class="zh-text">江西省</span>)</strong>.' },
+            { id: 30, type: 'tf', q: '造纸术大约在公元4世纪传入朝鲜、越南，7世纪传到日本和阿拉伯地区，8世纪传到欧洲和非洲。', ans: 'B', note: '<strong>Sai (<span class="zh-text">错</span>)</strong> — [Giáo trình Tr.204]: <strong>Kỹ thuật làm giấy (<span class="zh-text">造纸术</span>)</strong> truyền sang Nhật Bản thế kỷ 7, sang <strong>Ả Rập (<span class="zh-text">阿拉伯地区</span>)</strong> vào thế kỷ 8, và đến <strong>thế kỷ 12 (<span class="zh-text">12世纪</span>)</strong> mới truyền tới châu Âu và châu Phi.' },
+
+            // ================= PHẦN 2: TRẮC NGHIỆM (31 - 85) =================
+            { id: 31, type: 'mc', q: '中国领土的最北端是漠河以北的______，最南端在海南岛。', options: { A: '乌苏里江', B: '黑龙江', C: '哈尔滨市', D: '黑龙江江心' }, ans: 'D', note: 'Đáp án: <strong>D</strong> — Điểm cực Bắc lãnh thổ Trung Quốc nằm ở <strong>tâm sông Hắc Long Giang (<span class="zh-text">黑龙江江心</span>)</strong> phía bắc huyện Mạc Hà (<span class="zh-text">漠河</span>).' },
+            { id: 32, type: 'mc', q: '中国领土的最东端在黑龙江与______汇合处。', options: { A: '乌苏里江', B: '黑龙江', C: '黑龙江江心', D: '苏台和' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — Điểm cực Đông nằm tại nơi hợp lưu giữa sông Hắc Long Giang và <strong>sông Ô Tô Lý (<span class="zh-text">乌苏里江</span>)</strong>.' },
+            { id: 33, type: 'mc', q: '中国领土的最西端是______。', options: { A: '青藏高原', B: '帕米尔高原', C: '云贵高原', D: '黄土高原' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — Điểm cực Tây của Trung Quốc nằm trên <strong>cao nguyên Pamir (<span class="zh-text">帕米尔高原</span>)</strong> thuộc khu tự trị Tân Cương.' },
+            { id: 34, type: 'mc', q: '中国的四大淡水湖泊是______。', options: { A: '太湖、鄱阳湖、洞庭湖、巢湖', B: '太湖、巢湖、洞庭湖、洪泽湖', C: '太湖、鄱阳湖、巢湖、洪泽湖', D: '太湖、鄱阳湖、洞庭湖、洪泽湖' }, ans: 'D', note: 'Đáp án: <strong>D</strong> — [Giáo trình Tr.26]: Tứ đại hồ nước ngọt của Trung Quốc gồm: <strong>Thái Hồ (<span class="zh-text">太湖</span>)</strong>, <strong>Bà Dương Hồ (<span class="zh-text">鄱阳湖</span>)</strong>, <strong>Động Đình Hồ (<span class="zh-text">洞庭湖</span>)</strong> và <strong>Hồng Trạch Hồ (<span class="zh-text">洪泽湖</span>)</strong>.' },
+            { id: 35, type: 'mc', q: '中国最著名的四大草原分别是______。', options: { A: '呼伦贝尔大草原、锡林郭勒大草原、新疆伊犁草原、祁连山草原', B: '呼伦贝尔大草原、锡林郭勒大草原、新疆伊犁草原、西藏那曲高寒草原', C: '呼伦贝尔大草原、锡林郭勒大草原、祁连山草原、西藏那曲高寒草原', D: '呼伦贝尔大草原、祁连山草原、新疆伊犁草原、西藏那曲高寒草原' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — 4 thảo nguyên nổi tiếng nhất: <strong>Thảo nguyên Hulunbuir (<span class="zh-text">呼伦贝尔大草原</span>)</strong>, <strong>Xilingol (<span class="zh-text">锡林郭勒大草原</span>)</strong>, <strong>Y Lê Tân Cương (<span class="zh-text">新疆伊犁草原</span>)</strong> và <strong>Nagqu Tây Tạng (<span class="zh-text">西藏那曲高寒草原</span>)</strong>.' },
+            { id: 36, type: 'mc', q: '目前中国的森林面积为1.95亿公顷，列世界______。', options: { A: '第一位', B: '第四位', C: '第五位', D: '第六位' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — Diện tích rừng đạt 195 triệu ha, xếp <strong>thứ năm thế giới (<span class="zh-text">第五位</span>)</strong>.' },
+            { id: 37, type: 'mc', q: '战国时期，经过无数次战争，诸侯国的数量大大减少，最后只剩下实力最强的七个国家，即______。', options: { A: '汉、齐、楚、燕、赵、魏、秦', B: '韩、齐、楚、燕、赵、魏、秦', C: '韩、齐、楚、汉、赵、魏、秦', D: '韩、齐、吴、燕、赵、魏、秦' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — [Giáo trình Tr.44]: Chiến Quốc Thất Hùng (<span class="zh-text">战国七雄</span>) gồm 7 nước: <strong>Hàn, Tề, Sở, Yên, Triệu, Ngụy, Tần (<span class="zh-text">韩、齐、楚、燕、赵、魏、秦</span>)</strong>.' },
+            { id: 38, type: 'mc', q: '公元前221年______统一中国，他把三皇五帝的尊称合起来，称号皇帝，他是中国第一代皇帝，所以叫始皇帝。', options: { A: '子婴', B: '秦二世', C: '秦王嬴政', D: '刘邦' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — [Giáo trình Tr.45]: Năm 221 TCN, <strong>Tần Vương Doanh Chính (<span class="zh-text">秦王嬴政</span>)</strong> thống nhất Trung Quốc và tự xưng là <strong>Tần Thủy Hoàng (<span class="zh-text">秦始皇</span>)</strong>.' },
+            { id: 39, type: 'mc', q: '三国时期，______争夺天下，各种大小战争不断发生。', options: { A: '魏、蜀、吴三国', B: '秦、魏、吴三国', C: '魏、蜀、秦三国', D: '魏、赵、吴三国' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.47]: Thời kỳ Tam Quốc (<span class="zh-text">三国时期</span>) gồm 3 nước: <strong>Ngụy, Thục, Ngô (<span class="zh-text">魏、蜀、吴三国</span>)</strong>.' },
+            { id: 40, type: 'mc', q: '______的基本内容是没收地主阶级的土地，分配给无地少地的农民，把封建剥削的土地所有制改变为农民的土地所有制。', options: { A: '土地改革', B: '土地革命', C: '土地战争', D: '土地改良' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — Định nghĩa của công cuộc <strong>Cải cách ruộng đất (<span class="zh-text">土地改革</span>)</strong> giai đoạn 1949–1952.' },
+            { id: 41, type: 'mc', q: '为了迅速改变中国贫穷落后的面貌，在全国范围内发动了______。', options: { A: '文化革命', B: '第一个五年计划', C: '“大跃进”运动', D: '改革开放' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — [Giáo trình Tr.61-62]: Phong trào <strong>"Đại nhảy vọt" (<span class="zh-text">“大跃进”运动</span>)</strong> năm 1958.' },
+            { id: 42, type: 'mc', q: '1966年5月到1976年10月是文化大革命时期，这场文化大革命是由______发动和领导的。', options: { A: '周恩来', B: '毛泽东', C: '知识分子', D: '文化革命者' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — [Giáo trình Tr.62]: Cách mạng Văn hóa (<span class="zh-text">文化大革命</span>) do <strong>Mao Trạch Đông (<span class="zh-text">毛泽东</span>)</strong> phát động và lãnh đạo.' },
+            { id: 43, type: 'mc', q: '______是中国社会主义改革开放和现代化建设的总设计师，中国特色社会主义道路的开创者。', options: { A: '邓小平', B: '毛泽东', C: '江泽民', D: '胡锦涛' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.62 & 127]: <strong>Đặng Tiểu Bình (<span class="zh-text">邓小平</span>)</strong> là Tổng công trình sư của công cuộc <strong>Cải cách mở cửa (<span class="zh-text">改革开放</span>)</strong>.' },
+            { id: 44, type: 'mc', q: '1980年5月，中共中央和国务院决定将______这四个出口特区改称为经济特区。', options: { A: '深圳、珠海、汕头和澳门', B: '深圳、珠海、汕头和厦门', C: '深圳、香港、汕头和厦门', D: '深圳、珠海、天津和厦门' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — [Giáo trình Chương 6]: 4 đặc khu kinh tế (<span class="zh-text">经济特区</span>) đầu tiên năm 1980 là: <strong>Thâm Quyến, Chu Hải, Sán Đầu và Hạ Môn (<span class="zh-text">深圳、珠海、汕头和厦门</span>)</strong>.' },
+            { id: 45, type: 'mc', q: '中国第一伟人是______。', options: { A: '周恩来', B: '邓小平', C: '习近平', D: '毛泽东' }, ans: 'D', note: 'Đáp án: <strong>D</strong> — Vĩ nhân số một của nước Trung Hoa mới là <strong>Mao Trạch Đông (<span class="zh-text">毛泽东</span>)</strong>.' },
+            { id: 46, type: 'mc', q: '中国第一任总理是______。', options: { A: '毛泽东', B: '邓小平', C: '周恩来', D: '蒋介石' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — Thủ tướng đầu tiên của Quốc vụ viện nước CHND Trung Hoa là <strong>Chu Ân Lai (<span class="zh-text">周恩来</span>)</strong>.' },
+            { id: 47, type: 'mc', q: '中国宪法规定：“中华人民共和国实行的是______，中华人民共和国的一切权力属于人民；人民行使国家权力的机关是全国人民代表大会和地方各级人民代表大会。”', options: { A: '人民代表大会制度', B: '中国共产党领导之下的社会主义国家', C: '民主社会主义国家', D: '一国两制' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.97 & 100]: Chính thể của Trung Quốc là <strong>Chế độ Đại hội đại biểu nhân dân (<span class="zh-text">人民代表大会制度</span>)</strong>.' },
+            { id: 48, type: 'mc', q: '全国人民代表大会和地方各级人民代表大会都由______选举产生，对人民负责，受人民监督。', options: { A: '中国共产党', B: '中共中央委员会', C: '国家主席', D: '民主' }, ans: 'D', note: 'Đáp án: <strong>D</strong> — [Giáo trình Tr.100 & 106]: Các cấp Đại hội đại biểu nhân dân đều do <strong>bầu cử dân chủ (<span class="zh-text">民主选举</span>)</strong> sinh ra.' },
+            { id: 49, type: 'mc', q: '______是指根据国家宪法和有关法律，通过行政机关对国家政治、经济、文化、军事、外交等各方面事务进行管理的组织体系及宏观管理规范的总和。', options: { A: '国家行政制度', B: '国家政治制度', C: '国家民主制度', D: '国家政府制度' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.98 & 113]: Định nghĩa của <strong>Chế độ hành chính nhà nước (<span class="zh-text">国家行政制度</span>)</strong>.' },
+            { id: 50, type: 'mc', q: '中国政治制度是指______中华人民共和国成立以来，在中国大陆实行的，规范中华人民共和国国家政权、政府制度、国家与社会关系等一系列根本问题的法律、体制、规则和惯例。', options: { A: '1949年10月', B: '1978年12月', C: '1966年10月', D: '1997年10月' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.98]: Kể từ khi thành lập nước CHND Trung Hoa vào <strong>tháng 10 năm 1949 (<span class="zh-text">1949年10月</span>)</strong>.' },
+            { id: 51, type: 'mc', q: '孔子的思想涵盖政治、道德、教育、宗教、艺术等多方面，其思想核心是______。', options: { A: '“仁”和“礼”', B: '“仁”、“礼”和“义”', C: '“仁”、“礼”、“义”和“知”', D: '“仁”、“礼”、“义”、“知”和“信”' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.172]: Hạt nhân tư tưởng của <strong>Khổng Tử (<span class="zh-text">孔子</span>)</strong> là chữ <strong>"Nhân" và chữ "Lễ" (<span class="zh-text">“仁”和“礼”</span>)</strong>.' },
+            { id: 52, type: 'mc', q: '孟子主张______，认为人天生都是善良的。', options: { A: '“善良论”', B: '“性恶论”', C: '“性善论”', D: '“善待论”' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — [Giáo trình Tr.177]: <strong>Mạnh Tử (<span class="zh-text">孟子</span>)</strong> chủ trương <strong>"Tính thiện luận" (<span class="zh-text">“性善论”</span>)</strong>, còn <strong>Tuân Tử (<span class="zh-text">荀子</span>)</strong> chủ trương "Tính ác luận".' },
+            { id: 53, type: 'mc', q: '西汉中期，______为代表的儒家学派以孔孟学说为主，建立了汉代儒学。', options: { A: '孟子', B: '荀子', C: '董仲舒', D: '老子' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — [Giáo trình Tr.180]: Giữa thời Tây Hán, <strong>Đổng Trọng Thư (<span class="zh-text">董仲舒</span>)</strong> đề xuất "Bãi truất bách gia, độc tôn Nho thuật", lập nên Nho học đời Hán.' },
+            { id: 54, type: 'mc', q: '《诗经》里的诗都是配合音乐写的歌词，按音乐和内容的不同，可以分为______三类。', options: { A: '“赋”“雅”“颂”', B: '“风”“雅”“颂”', C: '“风”“赋”“颂”', D: '“风”“雅”“赋”' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — [Giáo trình Tr.212]: <strong>Kinh Thi (<span class="zh-text">《诗经》</span>)</strong> chia thành 3 phần: <strong>Phong, Nhã, Tụng (<span class="zh-text">“风”“雅”“颂”</span>)</strong>.' },
+            { id: 55, type: 'mc', q: '李白(701-762年)被人们尊称为______，他的诗歌豪放飘逸、想象奇特，极具浪漫主义色彩。', options: { A: '“诗仙”', B: '“诗人”', C: '“诗祖”', D: '“诗圣”' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — <strong>Lý Bạch (<span class="zh-text">李白</span>)</strong> được tôn xưng là <strong>"Thi tiên" (<span class="zh-text">“诗仙”</span>)</strong>.' },
+            { id: 56, type: 'mc', q: '杜甫(712-770年)是中国伟大的现实主义诗人，他用诗歌创作抒发忧国忧民之心，被后人尊称为______。', options: { A: '“诗仙”', B: '“诗人”', C: '“诗祖”', D: '“诗圣”' }, ans: 'D', note: 'Đáp án: <strong>D</strong> — [Giáo trình Tr.251]: <strong>Đỗ Phủ (<span class="zh-text">杜甫</span>)</strong> được hậu thế tôn xưng là <strong>"Thi thánh" (<span class="zh-text">“诗圣”</span>)</strong>.' },
+            { id: 57, type: 'mc', q: '中国人的传统观念是______，这一度使得人口增长过快、人口数量过多。', options: { A: '“早生贵子”、“多子多福”', B: '“早生贵子”、“多子多乐”', C: '“早生贵子”、“多子多好”', D: '“早生贵子”、“多子多财”' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — Quan niệm truyền thống: <strong>"Sớm sinh quý tử, nhiều con nhiều phúc" (<span class="zh-text">“早生贵子”、“多子多福”</span>)</strong>.' },
+            { id: 58, type: 'mc', q: '中国的计划生育政策是：______。', options: { A: '晚婚、晚育、多生、优生', B: '早婚、晚育、少生、优生', C: '晚婚、早育、少生、优生', D: '晚婚、晚育、少生、优生' }, ans: 'D', note: 'Đáp án: <strong>D</strong> — [Giáo trình Tr.79]: Nội dung cơ bản của chính sách KHHGĐ là: <strong>Kết hôn muộn, sinh con muộn, sinh ít, ưu sinh (<span class="zh-text">晚婚、晚育、少生、优生</span>)</strong>.' },
+            { id: 59, type: 'mc', q: '______1月1日，修订后的《中华人民共和国人口和计划生育法》第十八条第一款规定：“国家提倡一对夫妻生育两个子女。”', options: { A: '2014年', B: '2015年', C: '2016年', D: '2017年' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — Chính sách 2 con toàn diện chính thức thi hành từ ngày 01/01/<strong>2016 (<span class="zh-text">2016年</span>)</strong>.' },
+            { id: 60, type: 'mc', q: '壮族以农业为主，壮族人喜爱唱歌，壮乡有______之称。', options: { A: '“歌的海洋”', B: '“高原之舟”', C: '“马背民族”', D: '“足球之乡”' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — Quê hương người <strong>Choang (<span class="zh-text">壮族</span>)</strong> được mệnh danh là <strong>"Biển ca hát" (<span class="zh-text">“歌的海洋”</span>)</strong>.' },
+            { id: 61, type: 'mc', q: '中国的民族分布形成了以______为主体、各民族“大杂居、小聚居”的分布格局。', options: { A: '汉族和壮族', B: '汉族和满族', C: '汉族', D: '少数民族' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — [Giáo trình Tr.81]: Cục diện phân bố lấy <strong>dân tộc Hán (<span class="zh-text">汉族</span>)</strong> làm chủ thể, các dân tộc <strong>"đại tạp cư, tiểu tụ cư" (<span class="zh-text">大杂居、小聚居</span>)</strong>.' },
+            { id: 62, type: 'mc', q: '______是中国少数民族分布最集中的地区。', options: { A: '西北、西南及东北地区', B: '西北、西藏及东北地区', C: '西北、新疆及东北地区', D: '西北、西南及岛屿地区' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.82]: Các dân tộc thiểu số tập trung chủ yếu ở vùng biên cương <strong>Tây Bắc, Tây Nam và Đông Bắc (<span class="zh-text">西北、西南及东北地区</span>)</strong>.' },
+            { id: 63, type: 'mc', q: '西周时期，______内容主要以礼、乐为中心，还包括射、御、书、数，这六门课统称“六艺”。', options: { A: '官学教学', B: '私学教学', C: '教育', D: '教学' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.143]: Thời Tây Chu chỉ có <strong>giáo dục trường công / Quan học (<span class="zh-text">官学教学</span>)</strong>, giảng dạy <strong>"Lục nghệ" (<span class="zh-text">六艺</span>)</strong>: Lễ, Nhạc, Xạ, Ngự, Thư, Số.' },
+            { id: 64, type: 'mc', q: '自______大力推崇儒家文化开始，以孔子为代表的儒家思想和经典，成为中国封建社会教育的主要内容。', options: { A: '汉少帝刘弘', B: '汉景帝刘启', C: '汉武帝刘彻', D: '汉昭帝刘弗陵' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — [Giáo trình Tr.144]: Bắt đầu từ thời <strong>Hán Vũ Đế Lưu Triệt (<span class="zh-text">汉武帝刘彻</span>)</strong> độc tôn Nho thuật.' },
+            { id: 65, type: 'mc', q: '私学教育在春秋时期开始的，______首创私学，使平民受教育成为可能。', options: { A: '孟子', B: '孔子', C: '荀子', D: '董仲舒' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — [Giáo trình Tr.143 & 172]: Thời Xuân Thu, <strong>Khổng Tử (<span class="zh-text">孔子</span>)</strong> là người đầu tiên mở trường tư thục (<strong>tư học <span class="zh-text">私学</span></strong>), phá vỡ độc quyền giáo dục của quý tộc.' },
+            { id: 66, type: 'mc', q: '自______以后，私学成为中国封建教育制度的重要组成部分。', options: { A: '夏代', B: '商代', C: '秦代', D: '汉代' }, ans: 'D', note: 'Đáp án: <strong>D</strong> — [Giáo trình Tr.144]: Từ <strong>đời Hán (<span class="zh-text">汉代</span>)</strong> trở đi, tư học trở thành bộ phận quan trọng của chế độ giáo dục phong kiến.' },
+            { id: 67, type: 'mc', q: '1898年，清政府创办______，这是中国第一所国立大学，它的成立标志着中国近代高等教育的开端。', options: { A: '京师大学堂', B: '北师大学堂', C: '北京大学堂', D: '清华大学堂' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.146]: Năm 1898 triều Thanh thành lập <strong>Kinh Sư Đại Học Đường (<span class="zh-text">京师大学堂</span>)</strong> — trường đại học quốc lập đầu tiên của Trung Quốc.' },
+            { id: 68, type: 'mc', q: '义务教育一般为9年，基本上以“六三制”为主，多种学制并存，其中“六三制”是______。', options: { A: '初中阶段六年，高中阶段三年', B: '初中阶段六年，大学阶段三年', C: '高中阶段六年，大学阶段三年', D: '小学阶段六年，初中阶段三年' }, ans: 'D', note: 'Đáp án: <strong>D</strong> — [Giáo trình Tr.151-152]: <strong>Hệ "6-3" (<span class="zh-text">“六三制”</span>)</strong> của giáo dục bắt buộc 9 năm gồm: <strong>6 năm Tiểu học và 3 năm Trung học cơ sở (<span class="zh-text">小学阶段六年，初中阶段三年</span>)</strong>.' },
+            { id: 69, type: 'mc', q: '中等职业教育是目前中国职业教育的主体，主要由中等职业学校实施，招生对象主要是______学员，基本学制以三年制为主。', options: { A: '高中毕业生和具有高中同等学力', B: '初中毕业生和具有初中同等学力', C: '初中毕业生和具有高中同等学力', D: '初中毕业生和具有大学同等学力' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — [Giáo trình Tr.153]: Giáo dục nghề nghiệp trung cấp tuyển sinh đối tượng <strong>tốt nghiệp THCS hoặc tương đương (<span class="zh-text">初中毕业生和具有初中同等学力</span>)</strong>.' },
+            { id: 70, type: 'mc', q: '中国高等教育主要包括普通高等学校和成人高等教育，其中普通高等学校教育指______等高学历层次的教育。', options: { A: '高等、本科、研究生', B: '中等职业、本科、研究生', C: '高中、专科、本科、研究生', D: '专科、本科、研究生' }, ans: 'D', note: 'Đáp án: <strong>D</strong> — [Giáo trình Tr.152]: Giáo dục đại học chính quy gồm 3 bậc: <strong>Cao đẳng/Chuyên khoa, Đại học và Sau đại học (<span class="zh-text">专科、本科、研究生</span>)</strong>.' },
+            { id: 71, type: 'mc', q: '改革开放以来，中国国内生产总值以年均8.1%的速度增长，2012年，国内生产总值为51.9万亿元，居世界______。', options: { A: '第一位', B: '第二位', C: '第三位', D: '第四位' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — Tổng sản phẩm quốc nội (GDP) của Trung Quốc đứng <strong>thứ hai thế giới (<span class="zh-text">第二位</span>)</strong> (chỉ sau Mỹ).' },
+            { id: 72, type: 'mc', q: '1949年以来，中国人均国内生产总值不断增长，由低收入国家上升到______行列。', options: { A: '世界发达', B: '世界发展中', C: '世界中等偏下收入国家', D: '世界高等' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — Vươn lên hàng ngũ các nước có <strong>thu nhập trung bình thấp (<span class="zh-text">世界中等偏下收入国家</span>)</strong>.' },
+            { id: 73, type: 'mc', q: '中国依靠自己的力量，成功解决了13亿人的吃饭问题，粮食、蔬菜、水果、肉类和水产等产量连续多年居______。', options: { A: '世界第一位', B: '世界第二位', C: '世界第三位', D: '世界第四位' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.127]: Sản lượng lương thực, rau quả, thịt, thủy sản đứng <strong>thứ nhất thế giới (<span class="zh-text">世界第一位</span>)</strong>.' },
+            { id: 74, type: 'mc', q: '中国是蔬菜生产大国，1992年以来，中国的蔬菜总产量居______。', options: { A: '世界第一位', B: '世界第二位', C: '世界第三位', D: '世界第四位' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — Tổng sản lượng rau của Trung Quốc đứng <strong>thứ nhất thế giới (<span class="zh-text">世界第一位</span>)</strong>.' },
+            { id: 75, type: 'mc', q: '中国的肉、蛋总产量都居______。', options: { A: '世界第一位', B: '世界第二位', C: '世界第三位', D: '世界第四位' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — Tổng sản lượng thịt và trứng của Trung Quốc đều đứng <strong>thứ nhất thế giới (<span class="zh-text">世界第一位</span>)</strong>.' },
+            { id: 76, type: 'mc', q: '中国是世界上______研制和发射人造地球卫星的国家。', options: { A: '第二个独立自主', B: '第三个独立自主', C: '第四个独立自主', D: '第五个独立自主' }, ans: 'D', note: 'Đáp án: <strong>D</strong> — [Giáo trình Tr.206]: Năm 1970 phóng vệ tinh Đông Phương Hồng 1, Trung Quốc trở thành <strong>quốc gia thứ năm độc lập tự chủ (<span class="zh-text">第五个独立自主</span>)</strong> phóng vệ tinh nhân tạo.' },
+            { id: 77, type: 'mc', q: '中国是世界上______掌握卫星回收技术的国家。', options: { A: '第一个', B: '第二个', C: '第三个', D: '第四个' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — [Giáo trình Tr.206]: Trung Quốc là <strong>quốc gia thứ ba (<span class="zh-text">第三个</span>)</strong> trên thế giới nắm vững công nghệ thu hồi vệ tinh.' },
+            { id: 78, type: 'mc', q: '特别是高速铁路从无到有，到2012年底，高铁运营里程达到9356公里，居______。', options: { A: '世界第一位', B: '世界第二位', C: '世界第三位', D: '世界第四位' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.316]: Chiều dài vận hành đường sắt cao tốc (<span class="zh-text">高铁</span>) của Trung Quốc đứng <strong>thứ nhất thế giới (<span class="zh-text">世界第一位</span>)</strong>.' },
+            { id: 79, type: 'mc', q: '中国古代的四大发明是指______。', options: { A: '造纸术、火光、指南针和印刷术', B: '造纸术、火药、指南针和印刷术', C: '造字术、火药、金针和印刷术', D: '造纸术、弹药、指南针和印刷术' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — [Giáo trình Tr.204]: Tứ đại phát minh (<span class="zh-text">四大发明</span>) gồm: <strong>Kỹ thuật làm giấy, Thuốc súng, La bàn và Kỹ thuật in (<span class="zh-text">造纸术、火药、指南针和印刷术</span>)</strong>.' },
+            { id: 80, type: 'mc', q: '中国早在______就有天文现象的记录，在《夏书》中有关于日食的记录，是世界上最早的日食记录。', options: { A: '商代', B: '夏代', C: '夏代之前', D: '商代之前' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — [Giáo trình Tr.202]: Từ <strong>đời Hạ (<span class="zh-text">夏代</span>)</strong> đã có ghi chép hiện tượng nhật thực sớm nhất thế giới trong sách <em>Hạ Thư</em> (<span class="zh-text">《夏书》</span>).' },
+            { id: 81, type: 'mc', q: '______出现了世界上最早的天文学著作《甘石星经》。', options: { A: '战国时期', B: '春秋时期', C: '西汉时期', D: '东汉时期' }, ans: 'A', note: 'Đáp án: <strong>A</strong> — [Giáo trình Tr.202]: <strong>Thời Chiến Quốc (<span class="zh-text">战国时期</span>)</strong> xuất hiện tác phẩm thiên văn học cổ nhất thế giới là <em>Cam Thạch Tinh Kinh</em> (<span class="zh-text">《甘石星经》</span>).' },
+            { id: 82, type: 'mc', q: '1964年，中国第一颗原子弹装置爆炸成功，这是中国成功进行的第一次核试验，中国成为世界上第______个拥有核武器的国家。', options: { A: '第四', B: '第五', C: '第六', D: '第三' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — [Giáo trình Tr.206]: Năm 1964 thử thành công bom nguyên tử, Trung Quốc trở thành <strong>quốc gia thứ năm (<span class="zh-text">第五个</span>)</strong> sở hữu vũ khí hạt nhân.' },
+            { id: 83, type: 'mc', q: '______，中国成功研制出了基因重组人胰岛素并投放市场，从此，中国成为世界上第三个能够生产销售基因重组人胰岛素的国家。', options: { A: '1986年', B: '1987年', C: '1988年', D: '1989年' }, ans: 'C', note: 'Đáp án: <strong>C</strong> — Năm <strong>1988 (<span class="zh-text">1988年</span>)</strong>, Trung Quốc chế tạo thành công insulin người tái tổ hợp gen.' },
+            { id: 84, type: 'mc', q: '1981年，______教授带领课题研究小组，主持研制成功了中国第一台计算机汉字激光照排系统原理型样机。', options: { A: '李四光', B: '邓稼先', C: '钱学森', D: '王选' }, ans: 'D', note: 'Đáp án: <strong>D</strong> — [Giáo trình Tr.206]: Giáo sư <strong>Vương Tuyển (<span class="zh-text">王选</span>)</strong> chế tạo thành công hệ thống sắp chữ laser chữ Hán trên máy tính.' },
+            { id: 85, type: 'mc', q: '杂交水稻被认为是解决世界型饥饿问题的法宝，被称赞为______。', options: { A: '“第一次绿色革命”', B: '“第二次绿色革命”', C: '“第三次绿色革命”', D: '“第四次绿色革命”' }, ans: 'B', note: 'Đáp án: <strong>B</strong> — [Giáo trình Tr.206]: Lúa lai của Viên Long Bình được ca ngợi là <strong>"Cuộc cách mạng xanh lần thứ hai" (<span class="zh-text">“第二次绿色革命”</span>)</strong>.' },
+
+            // ================= PHẦN 3: NỐI CỘT (86 - 115, trừ 98-100 trống) =================
+            {
+                id: 86, type: 'match', title: 'Nối cột tương ứng (Các điểm cực địa lý Trung Quốc)',
+                left: ['1. 中国领土的最东端', '2. 中国领土的最西端', '3. 中国领土的最南端', '4. 中国领土的最北端', '5. 中国领土的最高点'],
+                right: { A: '海南岛', B: '漠河以北的黑龙江江心', C: '黑龙江省黑龙江与乌苏里江汇合处', D: '帕米尔高原与塔吉克斯坦接壤处', E: '喜马拉雅山的主峰珠穆朗玛峰' },
+                ans: ['C', 'D', 'A', 'B', 'E'],
+                note: 'Cực Đông: Ngã ba sông Hắc Long Giang & Ô Tô Lý (<strong><span class="zh-text">C. 黑龙江省黑龙江与乌苏里江汇合处</span></strong>) | Cực Tây: Cao nguyên Pamir giáp Tajikistan (<strong><span class="zh-text">D. 帕米尔高原与塔吉克斯坦接壤处</span></strong>) | Cực Nam: Đảo Hải Nam (<strong><span class="zh-text">A. 海南岛</span></strong>) | Cực Bắc: Tâm sông Hắc Long Giang bắc Mạc Hà (<strong><span class="zh-text">B. 漠河以北的黑龙江江心</span></strong>) | Điểm cao nhất: Đỉnh Everest/Chomolungma (<strong><span class="zh-text">E. 喜马拉雅山的主峰珠穆朗玛峰</span></strong>).'
+            },
+            {
+                id: 87, type: 'match', title: 'Nối cột tương ứng (Các bậc địa hình Trung Quốc)',
+                left: ['1. 中国第一级阶梯', '2. 第二级阶梯', '3. 第三级阶梯', '4. 第四级阶梯', '5. 中国领土的最低点'],
+                right: { A: '高原和盆地地区', B: '青藏高原', C: '大陆架和岛屿带', D: '吐鲁番盆地内的艾丁湖', E: '平原' },
+                ans: ['B', 'A', 'E', 'C', 'D'],
+                note: '[Giáo trình Tr.22]: Bậc 1: Cao nguyên Thanh Tạng (<strong><span class="zh-text">B. 青藏高原</span></strong>) | Bậc 2: Cao nguyên và bồn địa (<strong><span class="zh-text">A. 高原和盆地地区</span></strong>) | Bậc 3: Đồng bằng (<strong><span class="zh-text">E. 平原</span></strong>) | Bậc 4: Thềm lục địa và quần đảo (<strong><span class="zh-text">C. 大陆架和岛屿带</span></strong>) | Điểm thấp nhất: Hồ Ayding ở bồn địa Turpan (<strong><span class="zh-text">D. 吐鲁番盆地内的艾丁湖</span></strong>).'
+            },
+            {
+                id: 88, type: 'match', title: 'Nối cột tương ứng (Vị trí các cao nguyên)',
+                left: ['1. 青藏高原', '2. 帕米尔高原', '3. 内蒙古高原', '4. 黄土高原', '5. 云贵高原'],
+                right: { A: '中亚东南部', B: '中国西南边境', C: '中国云南和贵州两省', D: '内蒙古自治区', E: '中国中部偏北部' },
+                ans: ['B', 'A', 'D', 'E', 'C'],
+                note: 'Thanh Tạng: Biên giới Tây Nam TQ (<strong><span class="zh-text">B. 中国西南边境</span></strong>) | Pamir: Đông Nam Trung Á (<strong><span class="zh-text">A. 中亚东南部</span></strong>) | Nội Mông: Khu tự trị Nội Mông (<strong><span class="zh-text">D. 内蒙古自治区</span></strong>) | Hoàng Thổ: Trung bộ lệch Bắc TQ (<strong><span class="zh-text">E. 中国中部偏北部</span></strong>) | Vân Quý: Hai tỉnh Vân Nam & Quý Châu (<strong><span class="zh-text">C. 中国云南和贵州两省</span></strong>).'
+            },
+            {
+                id: 89, type: 'match', title: 'Nối cột tương ứng (Vị trí các hồ nước ngọt lớn)',
+                left: ['1. 太湖', '2. 鄱阳湖', '3. 洞庭湖', '4. 洪泽湖', '5. 巢湖'],
+                right: { A: '江西省北部', B: '江苏省南部', C: '江苏省西部', D: '安徽省中部', E: '湖南省北部' },
+                ans: ['B', 'A', 'E', 'C', 'D'],
+                note: '[Giáo trình Tr.26]: Thái Hồ: Nam Giang Tô (<strong><span class="zh-text">B. 江苏省南部</span></strong>) | Bà Dương Hồ: Bắc Giang Tây (<strong><span class="zh-text">A. 江西省北部</span></strong>) | Động Đình Hồ: Bắc Hồ Nam (<strong><span class="zh-text">E. 湖南省北部</span></strong>) | Hồng Trạch Hồ: Tây Giang Tô (<strong><span class="zh-text">C. 江苏省西部</span></strong>) | Sào Hồ: Trung bộ An Huy (<strong><span class="zh-text">D. 安徽省中部</span></strong>).'
+            },
+            {
+                id: 90, type: 'match', title: 'Nối cột tương ứng (Thứ hạng tài nguyên Trung Quốc)',
+                left: ['1. 河流', '2. 耕地', '3. 森林', '4. 草原', '5. 大陆面积'],
+                right: { A: '第三位', B: '第五位', C: '第二位', D: '第四位', E: '最多国家之一' },
+                ans: ['E', 'D', 'B', 'C', 'A'],
+                note: '[Giáo trình Tr.23 & 28]: Sông ngòi: Một trong những nước nhiều nhất (<strong><span class="zh-text">E. 最多国家之一</span></strong>) | Đất canh tác: Thứ 4 (<strong><span class="zh-text">D. 第四位</span></strong>) | Rừng: Thứ 5 (<strong><span class="zh-text">B. 第五位</span></strong>) | Thảo nguyên: Thứ 2 (<strong><span class="zh-text">C. 第二位</span></strong>) | Diện tích đại lục: Thứ 3 (<strong><span class="zh-text">A. 第三位</span></strong>).'
+            },
+            {
+                id: 91, type: 'match', title: 'Nối cột tương ứng (Tên viết tắt thành phố / đặc khu)',
+                left: ['1. 北京', '2. 上海', '3. 天津', '4. 重庆', '5. 澳门'],
+                right: { A: '沪', B: '京', C: '渝', D: '澳', E: '津' },
+                ans: ['B', 'A', 'E', 'C', 'D'],
+                note: '[Giáo trình Tr.33-34]: Bắc Kinh - Kinh (<strong><span class="zh-text">B. 京</span></strong>) | Thượng Hải - Hỗ (<strong><span class="zh-text">A. 沪</span></strong>) | Thiên Tân - Tân (<strong><span class="zh-text">E. 津</span></strong>) | Trùng Khánh - Du (<strong><span class="zh-text">C. 渝</span></strong>) | Ma Cao - Áo (<strong><span class="zh-text">D. 澳</span></strong>).'
+            },
+            {
+                id: 92, type: 'match', title: 'Nối cột tương ứng (Triều đại và người sáng lập)',
+                left: ['1. 司马炎', '2. 隋朝', '3. 李渊', '4. 赵匡胤', '5. 明朝'],
+                right: { A: '唐朝', B: '晋朝', C: '杨坚', D: '朱元璋', E: '宋朝' },
+                ans: ['B', 'C', 'A', 'E', 'D'],
+                note: '[Giáo trình Tr.47-50]: Tư Mã Viêm lập nhà Tấn (<strong><span class="zh-text">B. 晋朝</span></strong>) | Nhà Tùy do Dương Kiên lập (<strong><span class="zh-text">C. 杨坚</span></strong>) | Lý Uyên lập nhà Đường (<strong><span class="zh-text">A. 唐朝</span></strong>) | Triệu Khuông Dận lập nhà Tống (<strong><span class="zh-text">E. 宋朝</span></strong>) | Nhà Minh do Chu Nguyên Chương lập (<strong><span class="zh-text">D. 朱元璋</span></strong>).'
+            },
+            {
+                id: 93, type: 'match', title: 'Nối cột tương ứng (Các nước và người sáng lập)',
+                left: ['1. 蜀国', '2. 吴国', '3. 魏国', '4. 楚国', '5. 燕国'],
+                right: { A: '周文王', B: '刘备', C: '熊绎', D: '曹操', E: '孙权' },
+                ans: ['B', 'E', 'D', 'C', 'A'],
+                note: '[Giáo trình Tr.47]: Nước Thục - Lưu Bị (<strong><span class="zh-text">B. 刘备</span></strong>) | Nước Ngô - Tôn Quyền (<strong><span class="zh-text">E. 孙权</span></strong>) | Nước Ngụy - Tào Tháo (<strong><span class="zh-text">D. 曹操</span></strong>) | Nước Sở - Hùng Dịch (<strong><span class="zh-text">C. 熊绎</span></strong>) | Nước Yên - Chu Văn Vương (<strong><span class="zh-text">A. 周文王</span></strong>).'
+            },
+            {
+                id: 94, type: 'match', title: 'Nối cột tương ứng (Nhân vật và sự kiện lịch sử)',
+                left: ['1. 毛泽东', '2. 习近平', '3. 邓小平', '4. 洪秀全', '5. 孙中山'],
+                right: { A: '改革开放', B: '太平天国运动', C: '辛亥革命', D: '文化大革命', E: '中美贸易战争' },
+                ans: ['D', 'E', 'A', 'B', 'C'],
+                note: '[Giáo trình Tr.54-62]: Mao Trạch Đông - Cách mạng Văn hóa (<strong><span class="zh-text">D. 文化大革命</span></strong>) | Tập Cận Bình - Chiến tranh thương mại Mỹ-Trung (<strong><span class="zh-text">E. 中美贸易战争</span></strong>) | Đặng Tiểu Bình - Cải cách mở cửa (<strong><span class="zh-text">A. 改革开放</span></strong>) | Hồng Tú Toàn - Thái Bình Thiên Quốc (<strong><span class="zh-text">B. 太平天国运动</span></strong>) | Tôn Trung Sơn - Cách mạng Tân Hợi (<strong><span class="zh-text">C. 辛亥革命</span></strong>).'
+            },
+            {
+                id: 95, type: 'match', title: 'Nối cột tương ứng (Tỉnh và tên viết tắt - Phần 1)',
+                left: ['1. 河北', '2. 山西', '3. 辽宁', '4. 吉林', '5. 黑龙江'],
+                right: { A: '晋', B: '辽', C: '冀', D: '黑', E: '吉' },
+                ans: ['C', 'A', 'B', 'E', 'D'],
+                note: '[Giáo trình Tr.33]: Hà Bắc - Ký (<strong><span class="zh-text">C. 冀</span></strong>) | Sơn Tây - Tấn (<strong><span class="zh-text">A. 晋</span></strong>) | Liêu Ninh - Liêu (<strong><span class="zh-text">B. 辽</span></strong>) | Cát Lâm - Cát (<strong><span class="zh-text">E. 吉</span></strong>) | Hắc Long Giang - Hắc (<strong><span class="zh-text">D. 黑</span></strong>).'
+            },
+            {
+                id: 96, type: 'match', title: 'Nối cột tương ứng (Tỉnh và thủ phủ)',
+                left: ['1. 浙江', '2. 吉林', '3. 安徽', '4. 河南', '5. 广东'],
+                right: { A: '广州市', B: '合肥市', C: '长春市', D: '杭州市', E: '郑州市' },
+                ans: ['D', 'C', 'B', 'E', 'A'],
+                note: '[Giáo trình Tr.33-34]: Chiết Giang - Hàng Châu (<strong><span class="zh-text">D. 杭州市</span></strong>) | Cát Lâm - Trường Xuân (<strong><span class="zh-text">C. 长春市</span></strong>) | An Huy - Hợp Phì (<strong><span class="zh-text">B. 合肥市</span></strong>) | Hà Nam - Trịnh Châu (<strong><span class="zh-text">E. 郑州市</span></strong>) | Quảng Đông - Quảng Châu (<strong><span class="zh-text">A. 广州市</span></strong>).'
+            },
+            {
+                id: 97, type: 'match', title: 'Nối cột tương ứng (Tỉnh và tên viết tắt - Phần 2)',
+                left: ['1. 江苏', '2. 山东', '3. 广东', '4. 青海', '5. 台湾'],
+                right: { A: '粤', B: '苏', C: '鲁', D: '台', E: '青' },
+                ans: ['B', 'C', 'A', 'E', 'D'],
+                note: '[Giáo trình Tr.33-34]: Giang Tô - Tô (<strong><span class="zh-text">B. 苏</span></strong>) | Sơn Đông - Lỗ (<strong><span class="zh-text">C. 鲁</span></strong>) | Quảng Đông - Việt (<strong><span class="zh-text">A. 粤</span></strong>) | Thanh Hải - Thanh (<strong><span class="zh-text">E. 青</span></strong>) | Đài Loan - Đài (<strong><span class="zh-text">D. 台</span></strong>).'
+            },
+            {
+                id: 101, type: 'match', title: 'Nối cột tương ứng (Lễ hội truyền thống và tên gọi khác)',
+                left: ['1. 端午节', '2. 七夕节', '3. 中秋节', '4. 清明节', '5. 元宵节'],
+                right: { A: '“踏青节”', B: '“卫生节”', C: '“上元节”', D: '“乞巧节”', E: '“团圆节”' },
+                ans: ['B', 'D', 'E', 'A', 'C'],
+                note: '[Giáo trình Tr.320-322]: Đoan Ngọ - Tết Vệ sinh (<strong><span class="zh-text">B. “卫生节”</span></strong>) | Thất Tịch - Tết Khất Xảo (<strong><span class="zh-text">D. “乞巧节”</span></strong>) | Trung Thu - Tết Đoàn viên (<strong><span class="zh-text">E. “团圆节”</span></strong>) | Thanh Minh - Tết Đạp thanh (<strong><span class="zh-text">A. “踏青节”</span></strong>) | Nguyên Tiêu - Tết Thượng Nguyên (<strong><span class="zh-text">C. “上元节”</span></strong>).'
+            },
+            {
+                id: 102, type: 'match', title: 'Nối cột tương ứng (Lâm viên nổi tiếng và địa điểm)',
+                left: ['1. 拙政园', '2. 颐和园', '3. 避暑山庄', '4. 豫园', '5. 清晖园'],
+                right: { A: '广东省佛山市顺德区', B: '上海市', C: '北京市海淀区', D: '江苏省苏州市', E: '河北省承德市' },
+                ans: ['D', 'C', 'E', 'B', 'A'],
+                note: 'Chuyết Chính Viên: Tô Châu, Giang Tô (<strong><span class="zh-text">D. 江苏省苏州市</span></strong>) | Di Hòa Viên: Hải Điến, Bắc Kinh (<strong><span class="zh-text">C. 北京市海淀区</span></strong>) | Tị Thử Sơn Trang: Thừa Đức, Hà Bắc (<strong><span class="zh-text">E. 河北省承德市</span></strong>) | Dự Viên: Thượng Hải (<strong><span class="zh-text">B. 上海市</span></strong>) | Thanh Huy Viên: Thuận Đức, Phật Sơn, Quảng Đông (<strong><span class="zh-text">A. 广东省佛山市顺德区</span></strong>).'
+            },
+            {
+                id: 103, type: 'match', title: 'Nối cột tương ứng (Loại hình nghệ thuật và thời kỳ)',
+                left: ['1. 京剧', '2. 影视', '3. 杂剧', '4. 电视', '5. 戏剧'],
+                right: { A: '元代', B: '1840年前后', C: '1896年', D: '隋唐时期', E: '20世纪50年代' },
+                ans: ['B', 'C', 'A', 'E', 'D'],
+                note: '[Giáo trình Chương 11 & 12]: Kinh kịch: Khoảng năm 1840 (<strong><span class="zh-text">B. 1840年前后</span></strong>) | Điện ảnh: Năm 1896 (<strong><span class="zh-text">C. 1896年</span></strong>) | Tạp kịch: Thời Nguyên (<strong><span class="zh-text">A. 元代</span></strong>) | Truyền hình: Thập niên 1950 (<strong><span class="zh-text">E. 20世纪50年代</span></strong>) | Hí kịch: Thời Tùy - Đường (<strong><span class="zh-text">D. 隋唐时期</span></strong>).'
+            },
+            {
+                id: 104, type: 'match', title: 'Nối cột tương ứng (Dân tộc thiểu số và nơi cư trú)',
+                left: ['1. 满族', '2. 黎族', '3. 傣族', '4. 毛南族', '5. 土族'],
+                right: { A: '青海省', B: '东北三省', C: '广西省', D: '海南岛', E: '云南省' },
+                ans: ['B', 'D', 'E', 'C', 'A'],
+                note: 'Dân tộc Mãn: 3 tỉnh Đông Bắc (<strong><span class="zh-text">B. 东北三省</span></strong>) | Dân tộc Lê: Đảo Hải Nam (<strong><span class="zh-text">D. 海南岛</span></strong>) | Dân tộc Thái (傣族): Tỉnh Vân Nam (<strong><span class="zh-text">E. 云南省</span></strong>) | Dân tộc Mao Nam: Quảng Tây (<strong><span class="zh-text">C. 广西省</span></strong>) | Dân tộc Thổ: Tỉnh Thanh Hải (<strong><span class="zh-text">A. 青海省</span></strong>).'
+            },
+            {
+                id: 105, type: 'match', title: 'Nối cột tương ứng (Dân tộc và lễ hội đặc trưng)',
+                left: ['1. 傣族', '2. 蒙古族', '3. 藏族', '4. 土家族', '5. 彝族'],
+                right: { A: '白节', B: '泼水节', C: '火把节', D: '林卡节和雪顿节', E: '土家年' },
+                ans: ['B', 'A', 'D', 'E', 'C'],
+                note: 'Dân tộc Thái: Lễ hội Té nước (<strong><span class="zh-text">B. 泼水节</span></strong>) | Mông Cổ: Tết Trắng/Bạch Tiết (<strong><span class="zh-text">A. 白节</span></strong>) | Tạng: Lễ hội Linka & Shoton (<strong><span class="zh-text">D. 林卡节和雪顿节</span></strong>) | Thổ Gia: Tết Thổ Gia (<strong><span class="zh-text">E. 土家年</span></strong>) | Di (彝族): Lễ hội Đuốc (<strong><span class="zh-text">C. 火把节</span></strong>).'
+            },
+            {
+                id: 106, type: 'match', title: 'Nối cột tương ứng (Dân tộc và danh xưng)',
+                left: ['1. 壮族', '2. 朝鲜族', '3. 水族', '4. 锡伯族', '5. 达斡尔族'],
+                right: { A: '“足球之乡”', B: '“曲棍球之乡”', C: '“歌的海洋”', D: '“鱼米之乡”', E: '“射箭民族”' },
+                ans: ['C', 'A', 'D', 'E', 'B'],
+                note: 'Choang: Biển ca hát (<strong><span class="zh-text">C. “歌的海洋”</span></strong>) | Triều Tiên: Quê hương bóng đá (<strong><span class="zh-text">A. “足球之乡”</span></strong>) | Thủy: Vựa cá lúa (<strong><span class="zh-text">D. “鱼米之乡”</span></strong>) | Tích Bá: Dân tộc bắn cung (<strong><span class="zh-text">E. “射箭民族”</span></strong>) | Đạt Oát Nhĩ: Quê hương khúc côn cầu (<strong><span class="zh-text">B. “曲棍球之乡”</span></strong>).'
+            },
+            {
+                id: 107, type: 'match', title: 'Nối cột tương ứng (Mốc thời gian và chính sách giáo dục)',
+                left: ['1. 1949年', '2. 1986年', '3. 2007年', '4. 2010年', '5. 2015年'],
+                right: { A: '小学和初中属于义务教育', B: '全国普遍实行免费义务教育', C: '中国中央人民政府教育部', D: '“免杂费、免书本费、逐步补助寄宿生”政策', E: '农村地区实现免费义务教育' },
+                ans: ['C', 'A', 'D', 'E', 'B'],
+                note: '[Giáo trình Tr.148-159]: 1949: Lập Bộ Giáo dục (<strong><span class="zh-text">C. 中国中央人民政府教育部</span></strong>) | 1986: Tiểu học & THCS thuộc giáo dục bắt buộc (<strong><span class="zh-text">A. 小学和初中属于义务教育</span></strong>) | 2007: Chính sách "2 miễn 1 trợ cấp" (<strong><span class="zh-text">D</span></strong>) | 2010: Miễn phí GDBC ở nông thôn (<strong><span class="zh-text">E</span></strong>) | 2015: Miễn phí GDBC toàn quốc (<strong><span class="zh-text">B. 全国普遍实行免费义务教育</span></strong>).'
+            },
+            {
+                id: 108, type: 'match', title: 'Nối cột tương ứng (Mốc thời gian và trường học)',
+                left: ['1. 1862年', '2. 1898年', '3. 1901年', '4. 1912年', '5. 1928年'],
+                right: { A: '山东大学', B: '京师大学堂', C: '清华大学', D: '洋学堂', E: '北京大学' },
+                ans: ['D', 'B', 'A', 'E', 'C'],
+                note: '[Giáo trình Tr.146-147]: 1862: Dương Học Đường (<strong><span class="zh-text">D. 洋学堂</span></strong>) | 1898: Kinh Sư Đại Học Đường (<strong><span class="zh-text">B. 京师大学堂</span></strong>) | 1901: ĐH Sơn Đông (<strong><span class="zh-text">A. 山东大学</span></strong>) | 1912: ĐH Bắc Kinh (<strong><span class="zh-text">E. 北京大学</span></strong>) | 1928: ĐH Thanh Hoa (<strong><span class="zh-text">C. 清华大学</span></strong>).'
+            },
+            {
+                id: 109, type: 'match', title: 'Nối cột tương ứng (Cột mốc giáo dục)',
+                left: ['1. 1901年', '2. 1905年', '3. 1949年', '4. 1986年', '5. 2015年'],
+                right: { A: '学前教育', B: '山东大学', C: '义务教育', D: '免费义务教育', E: '科举制度' },
+                ans: ['B', 'E', 'A', 'C', 'D'],
+                note: '[Giáo trình Tr.146-159]: 1901: ĐH Sơn Đông (<strong><span class="zh-text">B. 山东大学</span></strong>) | 1905: Bãi bỏ chế độ khoa cử (<strong><span class="zh-text">E. 科举制度</span></strong>) | 1949: Giáo dục mầm non (<strong><span class="zh-text">A. 学前教育</span></strong>) | 1986: Giáo dục bắt buộc (<strong><span class="zh-text">C. 义务教育</span></strong>) | 2015: Miễn phí giáo dục bắt buộc (<strong><span class="zh-text">D. 免费义务教育</span></strong>).'
+            },
+            {
+                id: 110, type: 'match', title: 'Nối cột tương ứng (Thời kỳ và điều kiện nhà ở)',
+                left: ['1. 20世纪50年代', '2. 20世纪60年代', '3. 文革期间', '4. 20世纪80年代', '5. 21世纪'],
+                right: { A: '三代人住10平方米房子', B: '平房', C: '“套筒房”', D: '别墅', E: '“简易楼”' },
+                ans: ['B', 'E', 'A', 'C', 'D'],
+                note: '[Giáo trình Tr.313-315]: Thập niên 50: Nhà cấp 4 (<strong><span class="zh-text">B. 平房</span></strong>) | Thập niên 60: Nhà tầng đơn sơ (<strong><span class="zh-text">E. “简易楼”</span></strong>) | Thời CMVH: 3 thế hệ ở nhà 10m² (<strong><span class="zh-text">A. 三代人住10平方米房子</span></strong>) | Thập niên 80: Nhà ống thông phòng (<strong><span class="zh-text">C. “套筒房”</span></strong>) | Thế kỷ 21: Biệt thự (<strong><span class="zh-text">D. 别墅</span></strong>).'
+            },
+            {
+                id: 111, type: 'match', title: 'Nối cột tương ứng (Thập niên và xu hướng trang phục)',
+                left: ['1. 50年代', '2. 60年代', '3. 60年代后期', '4. 80年代', '5. 90年代'],
+                right: { A: '如露脐装、吊带衫、松糕鞋', B: '喇叭裤、蝙蝠衫、健美裤', C: '工装裤、蓝色或灰色的衣服', D: '草绿色军装，留短发', E: '布拉吉、列宁装、中山装' },
+                ans: ['E', 'C', 'D', 'B', 'A'],
+                note: '[Giáo trình Tr.308-310]: Thập niên 50: Váy Bulaji, đồ Lenin, đồ Tôn Trung Sơn (<strong><span class="zh-text">E</span></strong>) | 60: Quần bảo hộ lao động, đồ xanh/xám (<strong><span class="zh-text">C</span></strong>) | Cuối 60: Quân phục xanh cỏ úa, tóc ngắn (<strong><span class="zh-text">D</span></strong>) | 80: Quần ống loe, áo cánh dơi (<strong><span class="zh-text">B</span></strong>) | 90: Áo hở eo, hai dây, giày đế xuồng (<strong><span class="zh-text">A</span></strong>).'
+            },
+            {
+                id: 112, type: 'match', title: 'Nối cột tương ứng (Xếp hạng GDP danh nghĩa 2019)',
+                left: ['1. 2019年名义GDP居世界第一位', '2. 2019年名义GDP居世界第二位', '3. 2019年名义GDP居世界第三位', '4. 2019年名义GDP居世界第四位', '5. 2019年名义GDP居世界第五位'],
+                right: { A: '日本', B: '德国', C: '印度', D: '中国', E: '美国' },
+                ans: ['E', 'D', 'A', 'B', 'C'],
+                note: 'Top 5 GDP danh nghĩa thế giới 2019: 1. Mỹ (<strong><span class="zh-text">E. 美国</span></strong>) → 2. Trung Quốc (<strong><span class="zh-text">D. 中国</span></strong>) → 3. Nhật Bản (<strong><span class="zh-text">A. 日本</span></strong>) → 4. Đức (<strong><span class="zh-text">B. 德国</span></strong>) → 5. Ấn Độ (<strong><span class="zh-text">C. 印度</span></strong>).'
+            },
+            {
+                id: 113, type: 'match', title: 'Nối cột tương ứng (Tác phẩm y học cổ truyền)',
+                left: ['1. 战国时期', '2. 东汉时期', '3. 东汉末年', '4. 明朝时期', '5. 西晋时期'],
+                right: { A: '《针灸甲乙经》', B: '《神农本草经》', C: '《伤寒杂病论》', D: '《黄帝内经》', E: '《本草纲目》' },
+                ans: ['D', 'B', 'C', 'E', 'A'],
+                note: '[Giáo trình Tr.203]: Chiến Quốc: Hoàng Đế Nội Kinh (<strong><span class="zh-text">D. 《黄帝内经》</span></strong>) | Đông Hán: Thần Nông Bản Thảo Kinh (<strong><span class="zh-text">B. 《神农本草经》</span></strong>) | Cuối Đông Hán: Thương Hàn Tạp Bệnh Luận (<strong><span class="zh-text">C. 《伤寒杂病论》</span></strong>) | Minh: Bản Thảo Cương Mục (<strong><span class="zh-text">E. 《本草纲目》</span></strong>) | Tây Tấn: Châm Cứu Giáp Ất Kinh (<strong><span class="zh-text">A. 《针灸甲乙经》</span></strong>).'
+            },
+            {
+                id: 114, type: 'match', title: 'Nối cột tương ứng (Thành tựu Khoa học Kỹ thuật)',
+                left: ['1. 1964年', '2. 1967年', '3. 1970年', '4. 1991年', '5. 2011年'],
+                right: { A: '第一颗人造地球卫星“东方红一号”', B: '第一颗原子弹', C: '第一颗氢弹爆炸', D: '第一座核电站', E: '第一个目标飞行器“天宫一号”' },
+                ans: ['B', 'C', 'A', 'D', 'E'],
+                note: '[Giáo trình Tr.206]: 1964: Bom nguyên tử (<strong><span class="zh-text">B. 第一颗原子弹</span></strong>) | 1967: Bom khinh khí (<strong><span class="zh-text">C. 第一颗氢弹爆炸</span></strong>) | 1970: Vệ tinh Đông Phương Hồng 1 (<strong><span class="zh-text">A</span></strong>) | 1991: Nhà máy điện hạt nhân đầu tiên (<strong><span class="zh-text">D. 第一座核电站</span></strong>) | 2011: Thiên Cung 1 (<strong><span class="zh-text">E</span></strong>).'
+            },
+            {
+                id: 115, type: 'match', title: 'Nối cột tương ứng (Thành tựu khoa học & Y sinh)',
+                left: ['1. 1964年', '2. 1965年', '3. 1988年', '4. 1991年', '5. 2011年'],
+                right: { A: '牛胰岛素', B: '基因重组人胰岛素', C: '第一颗原子弹', D: '第一个目标飞行器“天宫一号”', E: '第一座核电站' },
+                ans: ['C', 'A', 'B', 'E', 'D'],
+                note: '[Giáo trình Tr.206]: 1964: Bom nguyên tử (<strong><span class="zh-text">C. 第一颗原子弹</span></strong>) | 1965: Insulin bò (<strong><span class="zh-text">A. 牛胰岛素</span></strong>) | 1988: Insulin người tái tổ hợp gen (<strong><span class="zh-text">B. 基因重组人胰岛素</span></strong>) | 1991: Nhà máy điện hạt nhân (<strong><span class="zh-text">E. 第一座核电站</span></strong>) | 2011: Thiên Cung 1 (<strong><span class="zh-text">D</span></strong>).'
+            },
+
+            // ================= PHẦN 4: ĐIỀN KHUYẾT (116 - 127) =================
+            {
+                id: 116, type: 'fill',
+                q: '1978年12月，18位农民冒着极大的风险，秘密签订______，决定把村子里的土地分开承包，拉开了中国农村改革的序幕。',
+                ans: '契约',
+                hints: ['契约', '合同', '协议', '小岗村'],
+                note: 'Đáp án: <strong>Khế ước / bản cam kết (<span class="zh-text">契约</span>)</strong> — [Giáo trình Chương 6]: 18 hộ nông dân đã bí mật ký khế ước khoán ruộng.'
+            },
+            {
+                id: 117, type: 'fill',
+                q: '1978年12月，______的18位农民冒着极大的风险，秘密签订契约，决定把村子里的土地分开承包，拉开了中国农村改革的序幕。',
+                ans: '小岗村',
+                hints: ['小岗村', '华西村', '大寨村', '南街村'],
+                note: 'Đáp án: <strong>Thôn Tiểu Cương (<span class="zh-text">小岗村</span>)</strong> — Huyện Phượng Dương, tỉnh An Huy, nơi khởi đầu khoán hộ nông nghiệp.'
+            },
+            {
+                id: 118, type: 'fill',
+                q: '中央政府在香港和澳门实行______的方针，即：在一个中国的前提下，国家的主体坚持社会主义制度；香港、澳门作为特别行政区，保持原有的资本主义制度不变，两种制度长期并存，和平共处，共同发展。',
+                ans: '一国两制',
+                hints: ['一国两制', '改革开放', '和平共处', '高度自治'],
+                note: 'Đáp án: <strong>Một quốc gia, hai chế độ (<span class="zh-text">一国两制</span>)</strong> — [Giáo trình Tr.31 & 39].'
+            },
+            {
+                id: 119, type: 'fill',
+                q: '我国现行的国家______为：国务院、省（自治区、直辖市）、县（自治县、县级市、市辖区、旗、自治旗）、乡（镇、民族乡、苏木）人民政府。',
+                ans: '行政机关体系',
+                hints: ['行政机关体系', '政治制度', '司法制度', '管理制度'],
+                note: 'Đáp án: <strong>Hệ thống cơ quan hành chính (<span class="zh-text">行政机关体系</span>)</strong> — [Giáo trình Tr.113].'
+            },
+            {
+                id: 120, type: 'fill',
+                q: '______是指人民法院、人民检察院、公安机关以及司法行政机关的组织制度和执行司法职能的活动的制度。',
+                ans: '司法制度',
+                hints: ['司法制度', '行政制度', '政治制度', '法律制度'],
+                note: 'Đáp án: <strong>Chế độ tư pháp (<span class="zh-text">司法制度</span>)</strong> — [Giáo trình Tr.107-108].'
+            },
+            {
+                id: 121, type: 'fill',
+                q: '中国人民______是中国人民爱国统一战线的组织，是中国共产党领导的多党合作和政治协商的重要机构，是中国政治生活中发扬社会主义民主的一种重要形式。',
+                ans: '政治协商会议',
+                hints: ['政治协商会议', '代表大会', '中央委员会', '统一战线'],
+                note: 'Đáp án: <strong>Hội nghị Hiệp thương Chính trị (<span class="zh-text">政治协商会议</span>)</strong> — Tên đầy đủ: 中国人民政治协商会议 (viết tắt: 全国政协).'
+            },
+            {
+                id: 122, type: 'fill',
+                q: '以儒学为代表的中国传统文化，给他们带去了文字和先进哲学、伦理、政治思想和统治经验，形成了巨大的______。',
+                ans: '汉文化圈',
+                hints: ['汉文化圈', '儒家文化圈', '东亚文化', '传统文化'],
+                note: 'Đáp án: <strong>Vòng văn hóa Hán (<span class="zh-text">汉文化圈</span>)</strong>.'
+            },
+            {
+                id: 123, type: 'fill',
+                q: '法家主张“以法治国”，非常反对儒家用______来治理国家的主张，认为一个国家只有依靠法律才能越来越强大。',
+                ans: '礼',
+                hints: ['礼', '仁', '德', '法'],
+                note: 'Đáp án: <strong>Lễ / Lễ trị (<span class="zh-text">礼</span>)</strong> — [Giáo trình Tr.195]: Pháp gia chủ trương pháp trị (<span class="zh-text">以法治国</span>), phản đối dùng "Lễ" (<span class="zh-text">礼</span>) để trị nước.'
+            },
+            {
+                id: 124, type: 'fill',
+                q: '______的核心思想是：“不立文字，教外别传；直指人心，见性成佛。”',
+                ans: '禅宗',
+                altAns: ['神宗'],
+                hints: ['禅宗', '道教', '儒家', '佛教'],
+                note: 'Đáp án: <strong>Thiền tông (<span class="zh-text">禅宗</span>)</strong> — [Giáo trình Chương 12]. (Lưu ý: Đề cương gốc gõ nhầm là 神宗, hệ thống chấm đúng cả hai).'
+            },
+            {
+                id: 125, type: 'fill',
+                q: '中国婚姻法规定：“结婚年龄，男不得早于______，女不得早于______。”（Nhập dạng: 22周岁;20周岁）',
+                ans: '22周岁;20周岁',
+                altAns: ['22周岁；20周岁', '22周岁,20周岁', '22岁;20岁', '20周岁;22周岁'],
+                hints: ['22周岁;20周岁', '20周岁;18周岁', '24周岁;22周岁'],
+                note: 'Đáp án: <strong>Nam 22 tuổi; Nữ 20 tuổi (<span class="zh-text">22周岁;20周岁</span>)</strong> — [Giáo trình Tr.79].'
+            },
+            {
+                id: 126, type: 'fill',
+                q: '______是中国古今各民族的总称。',
+                ans: '中华民族',
+                hints: ['中华民族', '汉族', '华夏民族', '中国民族'],
+                note: 'Đáp án: <strong>Dân tộc Trung Hoa (<span class="zh-text">中华民族</span>)</strong> — [Giáo trình Tr.15 & 81]: Tên gọi chung của 56 dân tộc tại Trung Quốc.'
+            },
+            {
+                id: 127, type: 'fill',
+                q: '中国实行______、民族区域自治、尊重少数民族风俗习惯和宗教信仰自由等民族政策。',
+                ans: '民族平等和民族团结',
+                hints: ['民族平等和民族团结', '民族区域自治', '民族融合', '一国两制'],
+                note: 'Đáp án: <strong>Bình đẳng dân tộc và đoàn kết dân tộc (<span class="zh-text">民族平等和民族团结</span>)</strong> — [Giáo trình Tr.81 & 90].'
+            }
+        ];
+
+        // ================= GIÁO TRÌNH SONG NGỮ ĐỐI CHIẾU SÁT SAO SÁCH 《中国概况》 =================
+        const KNOWLEDGE_TOPICS = [
+            {
+                id: 'geo',
+                icon: 'map-pin',
+                title: 'Chương 1: Tên Gọi, Địa Lý & Tài Nguyên (《中国概况》 Ch.1–2)',
+                subtitle: 'Nguồn gốc tên gọi Trung Quốc, địa hình 3–4 bậc thang, tứ cực lãnh thổ, 5 đới khí hậu & thứ hạng tài nguyên',
+                bigPicture: 'Toàn bộ địa lý tự nhiên Trung Quốc tuân theo 1 quy luật vật lý duy nhất: <strong>Địa hình dốc từ Tây sang Đông (<span class="zh-text">地势西高东低</span>)</strong> → Kéo theo các sông lớn đều chảy về <strong>Thái Bình Dương (<span class="zh-text">太平洋</span>)</strong> ở phía Đông và 94% dân cư tập trung ở miền Đông (43% diện tích).',
+                sections: [
+                    {
+                        title: '1.1. Các tên gọi cổ & tên gọi nước ngoài của Trung Quốc (Giáo trình Tr.13–20)',
+                        mechanism: 'Xưa kia "Trung Quốc" (<span class="zh-text">中国</span>) nghĩa là "thành/nước ở trung tâm" (<span class="zh-text">中央之城/中央之邦</span>), đến sau Cách mạng Tân Hợi (1911) mới trở thành tên gọi tắt chính thức.',
+                        visualHtml: `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3 text-xs">
+                                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-slate-100 px-4 py-2 font-bold text-slate-700 uppercase">Tên gọi cổ trong nước (中国的别称)</div>
+                                    <table class="w-full text-left">
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr><td class="p-2.5 font-bold text-red-800 w-32">Xích Huyện Thần Châu</td><td class="p-2.5">(<strong><span class="zh-text">赤县神州</span></strong>) — Xuất hiện sớm nhất trong <em>Sử Ký</em> (<span class="zh-text">《史记》</span>) do Trâu Diễn (<span class="zh-text">邹衍</span>) nêu ra.</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-red-800">Hoa / Hoa Hạ</td><td class="p-2.5">(<strong><span class="zh-text">华 / 华夏</span></strong>) — Chỉ nền văn minh y quan rực rỡ vùng Trung Nguyên; <strong>Trung Hoa (<span class="zh-text">中华</span>)</strong> ghép từ "Trung Quốc" + "Hoa Hạ".</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-red-800">Cửu Châu / Hải Nội</td><td class="p-2.5">(<strong><span class="zh-text">九州 / 海内</span></strong>) — Truyền thuyết Đại Vũ trị thủy (<span class="zh-text">大禹治水</span>) chia thiên hạ làm 9 châu; trong 4 biển gọi là Hải Nội.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-slate-100 px-4 py-2 font-bold text-slate-700 uppercase">Tên gọi của nước ngoài (外国对中国的称呼)</div>
+                                    <table class="w-full text-left">
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr><td class="p-2.5 font-bold text-slate-800 w-28">Đường / Hán</td><td class="p-2.5">(<strong><span class="zh-text">唐 / 汉</span></strong>) — Phố người Hoa gọi là Đường Nhân Nhai (<span class="zh-text">唐人街</span>); nhà nghiên cứu gọi là Hán học gia (<span class="zh-text">汉学家</span>).</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Tần / Chấn Đán</td><td class="p-2.5">(<strong><span class="zh-text">秦 / 震旦</span></strong>) — Từ "China" chuyển âm từ chữ "Tần" (<span class="zh-text">秦</span>); Ấn Độ cổ gọi là Chấn Đán (<span class="zh-text">震旦</span>) hoặc Chi Na (<span class="zh-text">支那</span>).</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Khiết Đan / Seres</td><td class="p-2.5">(<strong><span class="zh-text">契丹 / 塞里斯</span></strong>) — Tiếng Nga gọi TQ bắt nguồn từ Khiết Đan; Hy Lạp - La Mã cổ gọi là Seres ("Nước tơ lụa" <span class="zh-text">丝国</span>).</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        `,
+                        insight: '<strong>Dân tộc Trung Hoa (<span class="zh-text">中华民族</span>)</strong> là tên gọi chung của toàn thể các dân tộc xưa và nay tại Trung Quốc (Câu 126).'
+                    },
+                    {
+                        title: '1.2. Địa hình 4 bậc thang, Tứ cực, Khí hậu & Tài nguyên (Giáo trình Tr.21–31)',
+                        mechanism: 'Địa hình núi non chiếm ưu thế (núi 33%, cao nguyên 26%, bồn địa 19%, đồng bằng 12%, đồi 10%), hạ thấp theo 4 bậc từ Tây sang Đông.',
+                        visualHtml: `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-3">
+                                <div class="p-3.5 rounded-2xl bg-red-50 border border-red-200">
+                                    <div class="text-xs font-extrabold text-red-700 uppercase mb-1">Bậc 1 (<span class="zh-text">第一级阶梯</span>)</div>
+                                    <div class="font-bold text-slate-900 text-sm mb-1">Cao nguyên Thanh Tạng (<strong><span class="zh-text">青藏高原</span></strong>)</div>
+                                    <p class="text-xs text-slate-600">Cao >4.000m, nằm ở biên giới Tây Nam (<strong><span class="zh-text">中国西南边境</span></strong>). Có đỉnh Everest (<strong><span class="zh-text">珠穆朗玛峰</span></strong> - 8.848,13m) cao nhất TQ.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                                    <div class="text-xs font-extrabold text-amber-700 uppercase mb-1">Bậc 2 (<span class="zh-text">第二级阶梯</span>)</div>
+                                    <div class="font-bold text-slate-900 text-sm mb-1">Cao nguyên & Bồn địa (<strong><span class="zh-text">高原和盆地地区</span></strong>)</div>
+                                    <p class="text-xs text-slate-600">Cao 1.000–2.000m. Gồm CN Nội Mông (<strong><span class="zh-text">内蒙古高原</span></strong>), CN Hoàng Thổ (<strong><span class="zh-text">黄土高原</span></strong> - trung bộ lệch Bắc), CN Vân Quý (<strong><span class="zh-text">云贵高原</span></strong> - Vân Nam & Quý Châu). Có <strong>Hồ Ayding (<span class="zh-text">艾丁湖</span>)</strong> thấp nhất TQ.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                                    <div class="text-xs font-extrabold text-emerald-700 uppercase mb-1">Bậc 3 (<span class="zh-text">第三级阶梯</span>)</div>
+                                    <div class="font-bold text-slate-900 text-sm mb-1">Vùng Đồng bằng (<strong><span class="zh-text">平原</span></strong>)</div>
+                                    <p class="text-xs text-slate-600">Cao <500m ở miền Đông, tập trung 4 hồ nước ngọt lớn: <strong>Thái Hồ (<span class="zh-text">太湖</span>)</strong>, <strong>Bà Dương Hồ (<span class="zh-text">鄱阳湖</span>)</strong>, <strong>Động Đình Hồ (<span class="zh-text">洞庭湖</span>)</strong>, <strong>Hồng Trạch Hồ (<span class="zh-text">洪泽湖</span>)</strong>.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200">
+                                    <div class="text-xs font-extrabold text-blue-700 uppercase mb-1">Bậc 4 (<span class="zh-text">第四级阶梯</span>)</div>
+                                    <div class="font-bold text-slate-900 text-sm mb-1">Thềm lục địa & Đảo (<strong><span class="zh-text">大陆架和岛屿带</span></strong>)</div>
+                                    <p class="text-xs text-slate-600">Vùng biển nông ven bờ và hệ thống hải đảo ngoài khơi.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3 text-xs">
+                                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-slate-100 px-4 py-2 font-bold text-slate-700 uppercase">4 Điểm cực lãnh thổ (Tứ cực)</div>
+                                    <table class="w-full text-left">
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr><td class="p-2.5 font-bold text-slate-800 w-24">Cực Đông</td><td class="p-2.5">Ngã ba sông Hắc Long Giang & Ô Tô Lý (<strong><span class="zh-text">黑龙江与乌苏里江汇合处</span></strong>)</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Cực Tây</td><td class="p-2.5">Cao nguyên Pamir giáp Tajikistan (<strong><span class="zh-text">帕米尔高原与塔吉克斯坦接壤处</span></strong>)</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Cực Nam</td><td class="p-2.5">Đảo Hải Nam (<strong><span class="zh-text">海南岛</span></strong>)</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Cực Bắc</td><td class="p-2.5">Tâm sông Hắc Long Giang bắc Mạc Hà (<strong><span class="zh-text">漠河以北的黑龙江江心</span></strong>)</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-slate-100 px-4 py-2 font-bold text-slate-700 uppercase">Thứ hạng tài nguyên (Đề cương Câu 90)</div>
+                                    <table class="w-full text-left">
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr><td class="p-2.5 font-bold text-slate-800 w-28">Sông ngòi (<span class="zh-text">河流</span>)</td><td class="p-2.5 text-emerald-700 font-semibold">Một trong những nước nhiều nhất (<strong><span class="zh-text">最多国家之一</span></strong>)</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Thảo nguyên (<span class="zh-text">草原</span>)</td><td class="p-2.5 font-semibold">Thứ 2 (<strong><span class="zh-text">第二位</span></strong>) — Hulunbuir, Xilingol, Y Lê, Nagqu</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Diện tích (<span class="zh-text">大陆面积</span>)</td><td class="p-2.5 font-semibold">Thứ 3 (<strong><span class="zh-text">第三位</span></strong>) — 9,6 triệu km² (sau Nga, Canada)</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Đất canh tác (<span class="zh-text">耕地</span>)</td><td class="p-2.5 font-semibold">Thứ 4 (<strong><span class="zh-text">第四位</span></strong>)</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Rừng (<span class="zh-text">森林</span>)</td><td class="p-2.5 font-semibold">Thứ 5 (<strong><span class="zh-text">第五位</span></strong>) — 195 triệu ha (1.95亿公顷)</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        `,
+                        insight: '<strong>Bẫy khí hậu (Câu 2):</strong> Từ Nam lên Bắc có 5 đới: Nhiệt đới (<strong><span class="zh-text">热带</span></strong>) → Á nhiệt đới (<strong><span class="zh-text">亚热带</span></strong>) → Ôn đới ấm (<strong><span class="zh-text">暖温带</span></strong>) → Ôn đới vừa (<strong><span class="zh-text">中温带</span></strong>) → Ôn đới lạnh (<strong><span class="zh-text">寒温带</span></strong>). Tuyệt đối <strong>KHÔNG có đới xích đạo (<span class="zh-text">赤道带</span>)</strong>.'
+                    }
+                ],
+                relatedIds: [1, 2, 3, 31, 32, 33, 34, 35, 36, 86, 87, 88, 89, 90]
+            },
+            {
+                id: 'history',
+                icon: 'landmark',
+                title: 'Chương 2: Lịch Sử Trung Quốc (《中国概况》 Ch.3)',
+                subtitle: 'Trục thời gian 3 thời kỳ lớn và các nhân vật, triều đại, sự kiện tạo bước ngoặt',
+                bigPicture: 'Toàn bộ lịch sử Trung Quốc chia làm 3 thời kỳ lớn qua 2 mốc bản lề: <strong>Chiến tranh Nha phiến năm 1840 (<span class="zh-text">1840年鸦片战争</span>)</strong> và <strong>Ngày thành lập nước CHND Trung Hoa 01/10/1949 (<span class="zh-text">1949年10月1日</span>)</strong>.',
+                sections: [
+                    {
+                        title: '2.1. Phân kỳ lịch sử & Bảng đối chiếu Nhân vật – Sự kiện (Giáo trình Tr.41–65)',
+                        mechanism: 'Mỗi sự biến đổi về chế độ sở hữu ruộng đất và chủ quyền dân tộc mở ra một giai đoạn lịch sử mới.',
+                        visualHtml: `
+                            <div class="space-y-3 my-3">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-slate-200 text-slate-800">1,7 triệu năm trước – 1840</span>
+                                        <h5 class="font-bold text-slate-900 text-sm mt-2">1. Thời Cổ Đại (<strong><span class="zh-text">古代史</span></strong>)</h5>
+                                        <ul class="text-xs text-slate-600 mt-1.5 space-y-1 list-disc pl-4">
+                                            <li><strong>Nguyên thủy (<span class="zh-text">原始社会</span>):</strong> Bắt đầu từ người Nguyên Mưu (<strong><span class="zh-text">元谋人</span></strong>).</li>
+                                            <li><strong>Chiếm hữu nô lệ (<span class="zh-text">奴隶社会</span>):</strong> Từ nhà Hạ (<strong><span class="zh-text">夏朝</span></strong>) đến hết thời Xuân Thu (<strong><span class="zh-text">春秋时期</span></strong>).</li>
+                                            <li><strong>Phong kiến (<span class="zh-text">封建社会</span>):</strong> Từ thời Chiến Quốc (<strong><span class="zh-text">战国时期</span></strong>) đến trước 1840.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
+                                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-amber-200 text-amber-900">1840 – 1949</span>
+                                        <h5 class="font-bold text-slate-900 text-sm mt-2">2. Thời Cận Đại (<strong><span class="zh-text">近代史</span></strong>)</h5>
+                                        <ul class="text-xs text-slate-600 mt-1.5 space-y-1 list-disc pl-4">
+                                            <li><strong>Tiền kỳ (1840–1919):</strong> Từ Chiến tranh Nha phiến (<strong><span class="zh-text">鸦片战争</span></strong>) đến trước Phong trào Ngũ Tứ (<strong><span class="zh-text">五四运动</span></strong>).</li>
+                                            <li><strong>Hậu kỳ (1919–1949):</strong> Từ Phong trào Ngũ Tứ đến trước ngày thành lập nước CHND Trung Hoa.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-200">
+                                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-red-200 text-red-900">Từ 01/10/1949</span>
+                                        <h5 class="font-bold text-slate-900 text-sm mt-2">3. Thời Hiện Đại (<strong><span class="zh-text">现代史</span></strong>)</h5>
+                                        <ul class="text-xs text-slate-600 mt-1.5 space-y-1 list-disc pl-4">
+                                            <li>Ngày <strong>01/10/1949 (<span class="zh-text">1949年10月1日</span>)</strong> lập nước CHND Trung Hoa, bước vào thời kỳ XHCN (<strong><span class="zh-text">社会主义社会时期</span></strong>).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 uppercase">Bảng tra Nhân vật – Triều đại – Sự kiện (Đề cương Câu 37–46, 92–94)</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 text-xs">
+                                        <div class="p-3 space-y-1.5">
+                                            <div>• <strong>Chiến Quốc Thất Hùng (<span class="zh-text">战国七雄</span>):</strong> Hàn, Tề, Sở, Yên, Triệu, Ngụy, Tần (<strong><span class="zh-text">韩、齐、楚、燕、赵、魏、秦</span></strong>).</div>
+                                            <div>• <strong>Tần Thủy Hoàng (<span class="zh-text">秦王嬴政</span>):</strong> Thống nhất TQ năm 221 TCN, lập danh hiệu Hoàng Đế (<strong><span class="zh-text">皇帝</span></strong>).</div>
+                                            <div>• <strong>Tam Quốc (<span class="zh-text">三国</span>):</strong> Ngụy (Tào Tháo <strong><span class="zh-text">曹操</span></strong>), Thục (Lưu Bị <strong><span class="zh-text">刘备</span></strong>), Ngô (Tôn Quyền <strong><span class="zh-text">孙权</span></strong>).</div>
+                                            <div>• <strong>Khai quốc triều đại:</strong> Tư Mã Viêm lập nhà Tấn (<strong><span class="zh-text">司马炎—晋朝</span></strong>), Dương Kiên lập nhà Tùy (<strong><span class="zh-text">杨坚—隋朝</span></strong>), Lý Uyên lập nhà Đường (<strong><span class="zh-text">李渊—唐朝</span></strong>), Triệu Khuông Dận lập nhà Tống (<strong><span class="zh-text">赵匡胤—宋朝</span></strong>), Chu Nguyên Chương lập nhà Minh (<strong><span class="zh-text">朱元璋—明朝</span></strong>).</div>
+                                        </div>
+                                        <div class="p-3 space-y-1.5">
+                                            <div>• <strong>Hồng Tú Toàn (<span class="zh-text">洪秀全</span>):</strong> Phong trào Thái Bình Thiên Quốc (<strong><span class="zh-text">太平天国运动</span></strong>).</div>
+                                            <div>• <strong>Tôn Trung Sơn (<span class="zh-text">孙中山</span>):</strong> Cách mạng Tân Hợi (<strong><span class="zh-text">辛亥革命</span></strong> - 1911).</div>
+                                            <div>• <strong>Mao Trạch Đông (<span class="zh-text">毛泽东</span>):</strong> Vĩ nhân số 1 TQ (<strong><span class="zh-text">中国第一伟人</span></strong>), lãnh đạo Cách mạng Văn hóa (<strong><span class="zh-text">文化大革命</span></strong> - 1966–1976).</div>
+                                            <div>• <strong>Chu Ân Lai (<span class="zh-text">周恩来</span>):</strong> Thủ tướng đầu tiên của CHND Trung Hoa (<strong><span class="zh-text">中国第一任总理</span></strong>).</div>
+                                            <div>• <strong>Đặng Tiểu Bình (<span class="zh-text">邓小平</span>):</strong> Tổng công trình sư Cải cách mở cửa (<strong><span class="zh-text">改革开放</span></strong>).</div>
+                                            <div>• <strong>Tập Cận Bình (<span class="zh-text">习近平</span>):</strong> Chiến tranh thương mại Mỹ - Trung (<strong><span class="zh-text">中美贸易战争</span></strong>).</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `,
+                        insight: '<strong>2 mốc cải cách kinh tế 1978–1980 hay thi (Câu 44, 116, 117):</strong><br>1. Tháng 12/1978 tại <strong>thôn Tiểu Cương (<span class="zh-text">小岗村</span>)</strong>: 18 nông dân bí mật ký <strong>khế ước (<span class="zh-text">契约</span>)</strong> khoán ruộng.<br>2. Tháng 5/1980: Thành lập 4 <strong>Đặc khu kinh tế (<span class="zh-text">经济特区</span>)</strong>: <em>Thâm Quyến, Chu Hải, Sán Đầu, Hạ Môn</em> (<strong><span class="zh-text">深圳、珠海、汕头和厦门</span></strong>).'
+                    }
+                ],
+                relatedIds: [4, 5, 6, 7, 8, 9, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 92, 93, 94, 116, 117]
+            },
+            {
+                id: 'politics',
+                icon: 'scale',
+                title: 'Chương 3: Thể Chế Chính Trị & Hành Chính (《中国概况》 Ch.2 & Ch.5)',
+                subtitle: '34 đơn vị hành chính cấp tỉnh, tên gọi tắt, thủ phủ & cấu trúc cơ quan quyền lực nhà nước',
+                bigPicture: 'Trung Quốc hiện có <strong>34 đơn vị hành chính cấp tỉnh (<span class="zh-text">34个省级行政区</span>)</strong> trực thuộc trực tiếp Trung ương (là đơn vị hành chính <strong>cấp một <span class="zh-text">一级行政区</span></strong>) và vận hành cơ chế <strong>"Một quốc gia, hai chế độ" (<span class="zh-text">一国两制</span>)</strong> tại Hồng Kông, Ma Cao.',
+                sections: [
+                    {
+                        title: '3.1. Hệ thống 34 Đơn vị hành chính cấp tỉnh & Tên viết tắt (Giáo trình Tr.31–34)',
+                        mechanism: 'Mỗi tỉnh/thành phố đều có một tên gọi tắt 1 chữ Hán (<span class="zh-text">简称</span>) gắn với địa danh lịch sử hoặc sông núi địa phương.',
+                        visualHtml: `
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-3 text-center">
+                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <div class="text-2xl font-extrabold text-slate-900">23</div>
+                                    <div class="text-xs font-bold text-slate-700 mt-0.5">Tỉnh (<strong><span class="zh-text">省</span></strong>)</div>
+                                    <div class="text-[11px] text-slate-500 mt-1">Đơn vị hành chính phổ thông</div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <div class="text-2xl font-extrabold text-slate-900">5</div>
+                                    <div class="text-xs font-bold text-slate-700 mt-0.5">Khu tự trị (<strong><span class="zh-text">自治区</span></strong>)</div>
+                                    <div class="text-[11px] text-slate-500 mt-1">Nội Mông, Tân Cương, Tây Tạng, Quảng Tây, Ninh Hạ</div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-red-50 border border-red-200">
+                                    <div class="text-2xl font-extrabold text-red-700">4</div>
+                                    <div class="text-xs font-bold text-red-900 mt-0.5">TP Trực thuộc TW (<strong><span class="zh-text">直辖市</span></strong>)</div>
+                                    <div class="text-[11px] text-red-700 mt-1">Bắc Kinh (<strong><span class="zh-text">京</span></strong>), Thượng Hải (<strong><span class="zh-text">沪</span></strong>), Thiên Tân (<strong><span class="zh-text">津</span></strong>), Trùng Khánh (<strong><span class="zh-text">渝</span></strong>)</div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+                                    <div class="text-2xl font-extrabold text-amber-700">2</div>
+                                    <div class="text-xs font-bold text-amber-900 mt-0.5">Đặc khu HC (<strong><span class="zh-text">特别行政区</span></strong>)</div>
+                                    <div class="text-[11px] text-amber-800 mt-1">Hồng Kông (<strong><span class="zh-text">港</span></strong>), Ma Cao (<strong><span class="zh-text">澳</span></strong>)</div>
+                                </div>
+                            </div>
+                            <div class="border border-slate-200 rounded-2xl overflow-hidden mt-3">
+                                <div class="bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 uppercase">Bảng tra Tên viết tắt (简称) & Thủ phủ (省会) trong đề thi (Câu 91, 95, 96, 97)</div>
+                                <div class="p-3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-xs">
+                                    <div class="p-2 bg-slate-50 rounded-lg">Hà Bắc (<span class="zh-text">河北</span>) → <strong><span class="zh-text">冀</span></strong></div>
+                                    <div class="p-2 bg-slate-50 rounded-lg">Sơn Tây (<span class="zh-text">山西</span>) → <strong><span class="zh-text">晋</span></strong></div>
+                                    <div class="p-2 bg-slate-50 rounded-lg">Liêu Ninh (<span class="zh-text">辽宁</span>) → <strong><span class="zh-text">辽</span></strong></div>
+                                    <div class="p-2 bg-slate-50 rounded-lg">Hắc Long Giang → <strong><span class="zh-text">黑</span></strong></div>
+                                    <div class="p-2 bg-slate-50 rounded-lg">Giang Tô (<span class="zh-text">江苏</span>) → <strong><span class="zh-text">苏</span></strong></div>
+                                    <div class="p-2 bg-slate-50 rounded-lg">Sơn Đông (<span class="zh-text">山东</span>) → <strong><span class="zh-text">鲁</span></strong></div>
+                                    <div class="p-2 bg-slate-50 rounded-lg">Thanh Hải (<span class="zh-text">青海</span>) → <strong><span class="zh-text">青</span></strong></div>
+                                    <div class="p-2 bg-slate-50 rounded-lg">Đài Loan (<span class="zh-text">台湾</span>) → <strong><span class="zh-text">台</span></strong></div>
+                                    <div class="p-2 bg-blue-50/70 rounded-lg">Cát Lâm (<span class="zh-text">吉</span>) → <strong>Trường Xuân (<span class="zh-text">长春市</span>)</strong></div>
+                                    <div class="p-2 bg-blue-50/70 rounded-lg">Quảng Đông (<span class="zh-text">粤</span>) → <strong>Quảng Châu (<span class="zh-text">广州市</span>)</strong></div>
+                                    <div class="p-2 bg-blue-50/70 rounded-lg">Chiết Giang → <strong>Hàng Châu (<span class="zh-text">杭州市</span>)</strong></div>
+                                    <div class="p-2 bg-blue-50/70 rounded-lg">An Huy → <strong>Hợp Phì (<span class="zh-text">合肥市</span>)</strong> | Hà Nam → <strong>Trịnh Châu (<span class="zh-text">郑州市</span>)</strong></div>
+                                </div>
+                            </div>
+                        `,
+                        insight: '<strong>4 thiết chế quyền lực cần phân biệt khi điền khuyết (Giáo trình Tr.97–113):</strong><br>• Chính thể: <strong>Chế độ Đại hội đại biểu nhân dân (<span class="zh-text">人民代表大会制度</span>)</strong>, do <strong>bầu cử dân chủ (<span class="zh-text">民主选举</span>)</strong> sinh ra.<br>• Tổ chức mặt trận hiệp thương đa đảng: <strong>Hội nghị Hiệp thương Chính trị Nhân dân (<span class="zh-text">政治协商会议</span>)</strong>.<br>• <strong>Hệ thống cơ quan hành chính (<span class="zh-text">行政机关体系</span>):</strong> 4 cấp từ Quốc vụ viện → Tỉnh → Huyện → Hương/Trấn.<br>• <strong>Chế độ tư pháp (<span class="zh-text">司法制度</span>):</strong> Tòa án nhân dân, Viện kiểm sát nhân dân, Công an và Hành chính tư pháp.'
+                    }
+                ],
+                relatedIds: [10, 11, 12, 47, 48, 49, 50, 91, 95, 96, 97, 118, 119, 120, 121]
+            },
+            {
+                id: 'culture',
+                icon: 'scroll-text',
+                title: 'Chương 4: Tư Tưởng, Văn Học & Nghệ Thuật (《中国概况》 Ch.8, 10, 11, 13)',
+                subtitle: 'Hệ tư tưởng Nho - Phật - Đạo - Pháp, thi ca Đường Tống, lễ hội truyền thống & lâm viên cổ điển',
+                bigPicture: 'Văn hóa truyền thống Trung Quốc lấy <strong>Nho - Phật - Đạo (<span class="zh-text">儒、佛、道三家</span>)</strong> làm nền tảng, trong đó <strong>văn hóa Nho gia (<span class="zh-text">儒家文化</span>)</strong> là chủ thể, lan tỏa sang các nước láng giềng hình thành <strong>Vòng văn hóa Hán (<span class="zh-text">汉文化圈</span>)</strong>.',
+                sections: [
+                    {
+                        title: '4.1. Các trường phái Tư tưởng, Thi ca, Lễ hội & Lâm viên (Giáo trình Tr.171–278, 320)',
+                        mechanism: 'Đối chiếu trực tiếp thuật ngữ Hán Việt và chữ Hán gốc trong giáo trình.',
+                        visualHtml: `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3">
+                                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 uppercase">Tư tưởng & Tôn giáo (Giáo trình Tr.172–195)</div>
+                                    <table class="w-full text-xs text-left">
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr><td class="p-2.5 font-bold text-red-800 w-28">Khổng Tử (<span class="zh-text">孔子</span>)</td><td class="p-2.5">Hạt nhân tư tưởng: <strong>"Nhân" và "Lễ" (<span class="zh-text">“仁”和“礼”</span>)</strong>.</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-red-800">Mạnh Tử (<span class="zh-text">孟子</span>)</td><td class="p-2.5">Chủ trương <strong>"Tính thiện luận" (<span class="zh-text">“性善论”</span>)</strong> (con người sinh ra vốn thiện).</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-red-800">Đổng Trọng Thư</td><td class="p-2.5">(<strong><span class="zh-text">董仲舒</span></strong>) — Xây dựng nên <strong>Nho học đời Hán (<span class="zh-text">汉代儒学</span>)</strong>.</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Pháp gia (<span class="zh-text">法家</span>)</td><td class="p-2.5">Chủ trương <strong>"Lấy pháp luật trị nước" (<span class="zh-text">以法治国</span>)</strong>, phản đối dùng <strong>"Lễ" (<span class="zh-text">礼</span>)</strong> trị nước.</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Thiền tông (<span class="zh-text">禅宗</span>)</td><td class="p-2.5"><em>"Bất lập văn tự, giáo ngoại biệt truyền; trực chỉ nhân tâm, kiến tính thành Phật."</em></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-slate-100 px-4 py-2 text-xs font-bold text-slate-700 uppercase">Văn học & Nghệ thuật (Giáo trình Ch.10–11)</div>
+                                    <table class="w-full text-xs text-left">
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr><td class="p-2.5 font-bold text-slate-800 w-28">Kinh Thi (<span class="zh-text">《诗经》</span>)</td><td class="p-2.5">Chia 3 loại theo nhạc & nội dung: <strong>Phong, Nhã, Tụng (<span class="zh-text">“风”“雅”“颂”</span>)</strong>.</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-blue-800">Lý Bạch (<span class="zh-text">李白</span>)</td><td class="p-2.5"><strong>"Thi tiên" (<span class="zh-text">“诗仙”</span>)</strong> — Nhà thơ <strong>Lãng mạn (<span class="zh-text">浪漫主义</span>)</strong>.</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-emerald-800">Đỗ Phủ (<span class="zh-text">杜甫</span>)</td><td class="p-2.5"><strong>"Thi thánh" (<span class="zh-text">“诗圣”</span>)</strong> — Nhà thơ <strong>Hiện thực (<span class="zh-text">现实主义</span>)</strong>.</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-emerald-800">Bạch Cư Dị</td><td class="p-2.5">(<strong><span class="zh-text">白居易</span></strong>) — Tiếp nối Đỗ Phủ, là nhà thơ <strong>Hiện thực (<span class="zh-text">现实主义诗人</span>)</strong>.</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Nghệ thuật</td><td class="p-2.5">Hí kịch (<span class="zh-text">戏剧</span> - Tùy Đường) → Tạp kịch (<span class="zh-text">杂剧</span> - Nguyên) → Kinh kịch (<span class="zh-text">京剧</span> - ~1840) → Điện ảnh (<span class="zh-text">影视</span> - 1896) → Truyền hình (<span class="zh-text">电视</span> - thập niên 1950).</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs">
+                                <div class="p-3 bg-amber-50/70 rounded-2xl border border-amber-200">
+                                    <div class="font-bold text-amber-900 mb-1.5 uppercase">5 Lễ hội & Tên gọi khác (Đề cương Câu 101)</div>
+                                    <ul class="space-y-1 text-slate-700">
+                                        <li>• Đoan Ngọ (<span class="zh-text">端午节</span>) → <strong>Vệ sinh tiết (<span class="zh-text">“卫生节”</span>)</strong></li>
+                                        <li>• Thất Tịch (<span class="zh-text">七夕节</span>) → <strong>Khất xảo tiết (<span class="zh-text">“乞巧节”</span>)</strong></li>
+                                        <li>• Trung Thu (<span class="zh-text">中秋节</span>) → <strong>Đoàn viên tiết (<span class="zh-text">“团圆节”</span>)</strong></li>
+                                        <li>• Thanh Minh (<span class="zh-text">清明节</span>) → <strong>Đạp thanh tiết (<span class="zh-text">“踏青节”</span>)</strong></li>
+                                        <li>• Nguyên Tiêu (<span class="zh-text">元宵节</span>) → <strong>Thượng nguyên tiết (<span class="zh-text">“上元节”</span>)</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-200">
+                                    <div class="font-bold text-emerald-900 mb-1.5 uppercase">5 Lâm viên nổi tiếng & Địa điểm (Đề cương Câu 102)</div>
+                                    <ul class="space-y-1 text-slate-700">
+                                        <li>• Chuyết Chính Viên (<span class="zh-text">拙政园</span>) → <strong>Tô Châu, Giang Tô (<span class="zh-text">江苏省苏州市</span>)</strong></li>
+                                        <li>• Di Hòa Viên (<span class="zh-text">颐和园</span>) → <strong>Hải Điến, Bắc Kinh (<span class="zh-text">北京市海淀区</span>)</strong></li>
+                                        <li>• Tị Thử Sơn Trang (<span class="zh-text">避暑山庄</span>) → <strong>Thừa Đức, Hà Bắc (<span class="zh-text">河北省承德市</span>)</strong></li>
+                                        <li>• Dự Viên (<span class="zh-text">豫园</span>) → <strong>Thượng Hải (<span class="zh-text">上海市</span>)</strong></li>
+                                        <li>• Thanh Huy Viên (<span class="zh-text">清晖园</span>) → <strong>Thuận Đức, Phật Sơn, Quảng Đông (<span class="zh-text">广东省佛山市顺德区</span>)</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        insight: '<strong>2 bẫy kinh điển:</strong> (1) Chủ thể văn hóa TQ là <strong>Nho gia (<span class="zh-text">儒家</span>)</strong>, không phải Đạo giáo. (2) <strong>Bạch Cư Dị (<span class="zh-text">白居易</span>)</strong> là nhà thơ <strong>Hiện thực (<span class="zh-text">现实主义</span>)</strong>, không phải Lãng mạn.'
+                    }
+                ],
+                relatedIds: [13, 14, 15, 16, 17, 18, 51, 52, 53, 54, 55, 56, 101, 102, 103, 122, 123, 124]
+            },
+            {
+                id: 'society',
+                icon: 'users',
+                title: 'Chương 5: Dân Cư, Dân Tộc & Đời Sống (《中国概况》 Ch.4 & Ch.13)',
+                subtitle: 'Chính sách dân số, 56 dân tộc, lễ hội dân tộc thiểu số & biến đổi nhà ở – trang phục',
+                bigPicture: 'Trung Quốc là quốc gia đa dân tộc thống nhất gồm <strong>56 dân tộc (<span class="zh-text">56个民族</span>)</strong>: dân tộc Hán (<span class="zh-text">汉族</span>) và <strong>55 dân tộc thiểu số (<span class="zh-text">55个少数民族</span>)</strong> phân bố theo mô hình <strong>"Đại tạp cư, tiểu tụ cư" (<span class="zh-text">大杂居、小聚居</span>)</strong>.',
+                sections: [
+                    {
+                        title: '5.1. Chính sách Dân số, Hôn nhân & Văn hóa 56 Dân tộc (Giáo trình Tr.73–96)',
+                        mechanism: 'Chính sách dân tộc lấy bình đẳng và đoàn kết làm gốc; chính sách dân số điều chỉnh linh hoạt theo từng thời kỳ.',
+                        visualHtml: `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3">
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+                                    <div class="font-bold text-slate-900 uppercase">Dân số & Luật Hôn nhân (Giáo trình Tr.73–80)</div>
+                                    <div>• <strong>Top 3 tỉnh đông dân nhất:</strong> Quảng Đông, Sơn Đông, Hà Nam (<strong><span class="zh-text">广东省、山东省、河南省</span></strong>).</div>
+                                    <div>• <strong>Quan niệm truyền thống:</strong> Sớm sinh quý tử, nhiều con nhiều phúc (<strong><span class="zh-text">“早生贵子”、“多子多福”</span></strong>).</div>
+                                    <div>• <strong>Chính sách KHHGĐ (<span class="zh-text">计划生育政策</span>):</strong> Kết hôn muộn, sinh con muộn, sinh ít, ưu sinh (<strong><span class="zh-text">晚婚、晚育、少生、优生</span></strong>).</div>
+                                    <div>• <strong>Mốc 01/01/2016 (<span class="zh-text">2016年</span>):</strong> Cho phép mỗi cặp vợ chồng sinh 2 con.</div>
+                                    <div>• <strong>Tuổi kết hôn tối thiểu:</strong> Nam ≥ <strong>22 tuổi (<span class="zh-text">22周岁</span>)</strong>, Nữ ≥ <strong>20 tuổi (<span class="zh-text">20周岁</span>)</strong>.</div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+                                    <div class="font-bold text-slate-900 uppercase">Dân tộc thiểu số (Giáo trình Tr.81–96)</div>
+                                    <div>• <strong>Chính sách cốt lõi:</strong> Bình đẳng dân tộc và đoàn kết dân tộc (<strong><span class="zh-text">民族平等和民族团结</span></strong>).</div>
+                                    <div>• <strong>3 vùng tập trung:</strong> Tây Bắc, Tây Nam và Đông Bắc (<strong><span class="zh-text">西北、西南及东北地区</span></strong>).</div>
+                                    <div>• <strong>Cư trú:</strong> Mãn (<span class="zh-text">满族</span> - Đông Bắc), Lê (<span class="zh-text">黎族</span> - Hải Nam), Thái (<span class="zh-text">傣族</span> - Vân Nam), Mao Nam (<span class="zh-text">毛南族</span> - Quảng Tây), Thổ (<span class="zh-text">土族</span> - Thanh Hải).</div>
+                                    <div>• <strong>Lễ hội:</strong> Thái (Té nước <strong><span class="zh-text">泼水节</span></strong>), Mông Cổ (Tết Trắng <strong><span class="zh-text">白节</span></strong>), Tạng (Linka & Shoton <strong><span class="zh-text">林卡节和雪顿节</span></strong>), Thổ Gia (Tết Thổ Gia <strong><span class="zh-text">土家年</span></strong>), Di (Lễ hội Đuốc <strong><span class="zh-text">火把节</span></strong>).</div>
+                                    <div>• <strong>Danh xưng:</strong> Choang (Biển ca hát <strong><span class="zh-text">“歌的海洋”</span></strong>), Triều Tiên (Quê bóng đá <strong><span class="zh-text">“足球之乡”</span></strong>), Thủy (Vựa cá lúa <strong><span class="zh-text">“鱼米之乡”</span></strong>), Tích Bá (Dân tộc bắn cung <strong><span class="zh-text">“射箭民族”</span></strong>), Đạt Oát Nhĩ (Quê khúc côn cầu <strong><span class="zh-text">“曲棍球之乡”</span></strong>).</div>
+                                </div>
+                            </div>
+                        `,
+                        insight: '<strong>Tiến trình Nhà ở & Trang phục qua các thập niên (Giáo trình Tr.308–315):</strong><br>• <strong>Thập niên 50:</strong> Nhà cấp 4 (<strong><span class="zh-text">平房</span></strong>) | Váy Bulaji, đồ Lenin, đồ Tôn Trung Sơn (<strong><span class="zh-text">布拉吉、列宁装、中山装</span></strong>).<br>• <strong>Thập niên 60:</strong> Nhà tầng đơn sơ (<strong><span class="zh-text">“简易楼”</span></strong>) | Quần bảo hộ lao động, đồ xanh/xám (<strong><span class="zh-text">工装裤、蓝色或灰色的衣服</span></strong>); cuối thập niên 60 rộ <strong>quân phục xanh cỏ úa, tóc ngắn (<span class="zh-text">草绿色军装，留短发</span>)</strong>.<br>• <strong>Thời CMVH (1966–76):</strong> 3 thế hệ ở nhà 10m² (<strong><span class="zh-text">三代人住10平方米房子</span></strong>).<br>• <strong>Thập niên 80:</strong> Nhà ống thông phòng (<strong><span class="zh-text">“套筒房”</span></strong>) | Quần ống loe, áo cánh dơi, quần bó thể dục (<strong><span class="zh-text">喇叭裤、蝙蝠衫、健美裤</span></strong>).<br>• <strong>Thập niên 90 & Thế kỷ 21:</strong> Biệt thự (<strong><span class="zh-text">别墅</span></strong>) | Áo hở eo, áo hai dây, giày đế xuồng (<strong><span class="zh-text">露脐装、吊带衫、松糕鞋</span></strong>).'
+                    }
+                ],
+                relatedIds: [19, 20, 21, 57, 58, 59, 60, 61, 62, 104, 105, 106, 110, 111, 125, 126, 127]
+            },
+            {
+                id: 'education',
+                icon: 'graduation-cap',
+                title: 'Chương 6: Lịch Sử & Hệ Thống Giáo Dục (《中国概况》 Ch.7)',
+                subtitle: 'Từ Quan học thời Tây Chu, Tư học của Khổng Tử đến hệ thống giáo dục phổ cập hiện đại',
+                bigPicture: 'Giáo dục Trung Quốc phát triển từ giáo dục quý tộc thời Tây Chu, mở rộng ra bình dân nhờ trường tư thục của <strong>Khổng Tử (<span class="zh-text">孔子</span>)</strong>, tiến tới đại học cận đại năm 1898 và hoàn thành <strong>miễn phí giáo dục bắt buộc 9 năm toàn quốc (<span class="zh-text">全国普遍实行免费义务教育</span>)</strong> vào năm 2015.',
+                sections: [
+                    {
+                        title: '6.1. Dòng thời gian Giáo dục Cổ đại – Cận đại – Hiện đại (Giáo trình Tr.143–168)',
+                        mechanism: 'Nắm chắc các mốc năm chuyển giao thể chế giáo dục và cơ cấu bậc học.',
+                        visualHtml: `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3 text-xs">
+                                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-slate-100 px-4 py-2 font-bold text-slate-700 uppercase">Giáo dục Cổ đại & Cận đại (Tr.143–147)</div>
+                                    <ul class="p-3.5 space-y-2 text-slate-700">
+                                        <li>• <strong>Tây Chu (<span class="zh-text">西周</span>):</strong> Trường công (<strong><span class="zh-text">官学教学</span></strong>) dạy <strong>"Lục nghệ" (<span class="zh-text">六艺</span>)</strong>: Lễ, Nhạc, Xạ, Ngự, Thư, Số (<span class="zh-text">礼、乐、射、御、书、数</span>).</li>
+                                        <li>• <strong>Xuân Thu (<span class="zh-text">春秋</span>):</strong> <strong>Khổng Tử (<span class="zh-text">孔子</span>)</strong> sáng lập tư học (<strong><span class="zh-text">首创私学</span></strong>); từ <strong>đời Hán (<span class="zh-text">汉代</span>)</strong> tư học thành bộ phận quan trọng.</li>
+                                        <li>• <strong>Hán Vũ Đế (<span class="zh-text">汉武帝刘彻</span>):</strong> Độc tôn Nho gia làm nội dung giáo dục chính.</li>
+                                        <li>• <strong>Đường → Tống:</strong> <strong>Thư viện (<span class="zh-text">书院</span>)</strong> khởi nguồn đời Đường (<span class="zh-text">唐代</span>), thịnh hành đời Tống (<span class="zh-text">宋代</span>).</li>
+                                        <li>• <strong>1862:</strong> Dương Học Đường (<strong><span class="zh-text">洋学堂</span></strong>) | <strong>1898:</strong> Kinh Sư Đại Học Đường (<strong><span class="zh-text">京师大学堂</span></strong>).</li>
+                                        <li>• <strong>1901:</strong> ĐH Sơn Đông (<strong><span class="zh-text">山东大学</span></strong>) | <strong>1905:</strong> Bãi bỏ Khoa cử (<strong><span class="zh-text">科举制度</span></strong>) | <strong>1912:</strong> ĐH Bắc Kinh (<strong><span class="zh-text">北京大学</span></strong>) | <strong>1928:</strong> ĐH Thanh Hoa (<strong><span class="zh-text">清华大学</span></strong>).</li>
+                                    </ul>
+                                </div>
+                                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-slate-100 px-4 py-2 font-bold text-slate-700 uppercase">Hệ thống Giáo dục Hiện đại (Tr.148–160)</div>
+                                    <ul class="p-3.5 space-y-2 text-slate-700">
+                                        <li>• <strong>1949:</strong> Thành lập Bộ Giáo dục (<strong><span class="zh-text">中央人民政府教育部</span></strong>) & phát triển giáo dục mầm non (<strong><span class="zh-text">学前教育</span></strong>).</li>
+                                        <li>• <strong>Giáo dục bắt buộc 9 năm (<span class="zh-text">义务教育</span>):</strong> Chủ yếu theo <strong>hệ "6-3" (<span class="zh-text">“六三制”</span>)</strong> = 6 năm Tiểu học + 3 năm THCS (<strong><span class="zh-text">小学阶段六年，初中阶段三年</span></strong>).</li>
+                                        <li>• <strong>Lộ trình miễn học phí:</strong> <strong>1986</strong> (Luật hóa GDBC) → <strong>2007</strong> ("2 miễn 1 trợ cấp" <strong><span class="zh-text">两免一补</span></strong>) → <strong>2010</strong> (Miễn phí nông thôn) → <strong>2015</strong> (Toàn quốc miễn phí GDBC <strong><span class="zh-text">全国普遍实行免费义务教育</span></strong>).</li>
+                                        <li>• <strong>Trung cấp nghề (<span class="zh-text">中等职业教育</span>):</strong> Tuyển học sinh <strong>tốt nghiệp THCS (<span class="zh-text">初中毕业生和具有初中同等学力</span>)</strong>, học 3 năm.</li>
+                                        <li>• <strong>Đại học chính quy:</strong> Thi <strong>Cao khảo (<span class="zh-text">高考</span>)</strong>; gồm 3 bậc: <strong>Cao đẳng, Đại học, Sau ĐH (<span class="zh-text">专科、本科、研究生</span>)</strong>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        insight: 'Nhớ kỹ <strong>"Lục tam chế" (<span class="zh-text">六三制</span>)</strong> = <strong>6 năm Tiểu học + 3 năm THCS (<span class="zh-text">小学阶段六年，初中阶段三年</span>)</strong> = 9 năm giáo dục bắt buộc.'
+                    }
+                ],
+                relatedIds: [22, 23, 24, 63, 64, 65, 66, 67, 68, 69, 70, 107, 108, 109]
+            },
+            {
+                id: 'economy',
+                icon: 'cpu',
+                title: 'Chương 7: Kinh Tế & Thành Tựu Khoa Học Công Nghệ (《中国概况》 Ch.6 & Ch.9)',
+                subtitle: 'Các vị thế dẫn đầu về kinh tế, nông nghiệp và những cột mốc khoa học từ cổ đại đến hiện đại',
+                bigPicture: 'Từ năm 1978, kinh tế Trung Quốc tăng trưởng trung bình 8,1%/năm, vươn lên thành <strong>nền kinh tế lớn thứ 2 thế giới (<span class="zh-text">世界第二位</span>)</strong> (sau Mỹ) và giữ vị trí <strong>số 1 thế giới (<span class="zh-text">世界第一位</span>)</strong> ở hàng loạt lĩnh vực nông nghiệp, công nghiệp nặng và hạ tầng giao thông.',
+                sections: [
+                    {
+                        title: '7.1. Bảng tổng hợp Thứ hạng Kinh tế & Mốc Khoa học Công nghệ (Giáo trình Tr.124–140, 202–210)',
+                        mechanism: 'Phân tách rõ các chỉ số đứng Thứ 1, Thứ 2, Thứ 3, Thứ 5 và chuỗi năm thành tựu KHKT.',
+                        visualHtml: `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3 text-xs">
+                                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-slate-100 px-4 py-2 font-bold text-slate-700 uppercase">Bảng xếp hạng Kinh tế & Hạ tầng</div>
+                                    <table class="w-full text-left">
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr><td class="p-2.5 font-bold text-emerald-700 w-24">Đứng Thứ 1 (<span class="zh-text">第一位</span>)</td><td class="p-2.5">Sản lượng <strong>lương thực, rau, thịt, trứng, thủy sản (<span class="zh-text">粮食、蔬菜、肉、蛋、水产</span>)</strong>; sản lượng <strong>thép (<span class="zh-text">钢产量</span>)</strong> (từ 1996); chiều dài <strong>đường sắt cao tốc (<span class="zh-text">高铁</span>)</strong>.</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-blue-700">Đứng Thứ 2 (<span class="zh-text">第二位</span>)</td><td class="p-2.5"><strong>Quy mô GDP (<span class="zh-text">国内生产总值</span>)</strong> thế giới (Top 5 GDP 2019: 1. Mỹ → 2. TQ → 3. Nhật → 4. Đức → 5. Ấn Độ).</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Đứng Thứ 3 (<span class="zh-text">第三位</span>)</td><td class="p-2.5">Nước nắm giữ công nghệ <strong>thu hồi vệ tinh (<span class="zh-text">卫星回收技术</span>)</strong>; nước sản xuất <strong>Insulin người tái tổ hợp gen (<span class="zh-text">基因重组人胰岛素</span>)</strong> (1988); Thượng Hải là TP <strong>thứ 3 ở đại lục</strong> có metro (28/5/1993).</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Đứng Thứ 5 (<span class="zh-text">第五位</span>)</td><td class="p-2.5">Nước sở hữu <strong>vũ khí hạt nhân (<span class="zh-text">核武器</span>)</strong> (1964) và nước tự phóng <strong>vệ tinh nhân tạo (<span class="zh-text">人造地球卫星</span>)</strong> (1970).</td></tr>
+                                            <tr><td class="p-2.5 font-bold text-slate-800">Mức thu nhập</td><td class="p-2.5">Nhóm nước <strong>thu nhập trung bình thấp (<span class="zh-text">世界中等偏下收入国家</span>)</strong>.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                                    <div class="bg-slate-100 px-4 py-2 font-bold text-slate-700 uppercase">Mốc Khoa học Cổ đại & Hiện đại (Tr.202–207)</div>
+                                    <ul class="p-3.5 space-y-1.5 text-slate-700">
+                                        <li>• <strong>Tứ đại phát minh (<span class="zh-text">四大发明</span>):</strong> Làm giấy (<strong><span class="zh-text">造纸术</span></strong>), Thuốc súng (<strong><span class="zh-text">火药</span></strong>), La bàn (<strong><span class="zh-text">指南针</span></strong>), Kỹ thuật in (<strong><span class="zh-text">印刷术</span></strong>).</li>
+                                        <li>• <strong>Thiên văn:</strong> Nhà Hạ (<span class="zh-text">夏代</span> - nhật thực sớm nhất trong <em>Hạ Thư</em> <span class="zh-text">《夏书》</span>); Chiến Quốc (<span class="zh-text">战国时期</span> - <em>Cam Thạch Tinh Kinh</em> <strong><span class="zh-text">《甘石星经》</span></strong>).</li>
+                                        <li>• <strong>5 sách Y học:</strong> <em>Hoàng Đế Nội Kinh</em> (<span class="zh-text">《黄帝内经》</span> - Chiến Quốc) → <em>Thần Nông Bản Thảo Kinh</em> (<span class="zh-text">《神农本草经》</span> - Đông Hán) → <em>Thương Hàn Tạp Bệnh Luận</em> (<span class="zh-text">《伤寒杂病论》</span> - Cuối Đông Hán) → <em>Châm Cứu Giáp Ất Kinh</em> (<span class="zh-text">《针灸甲乙经》</span> - Tây Tấn) → <em>Bản Thảo Cương Mục</em> (<span class="zh-text">《本草纲目》</span> - Minh).</li>
+                                        <li>• <strong>1964:</strong> Bom nguyên tử (<strong><span class="zh-text">第一颗原子弹</span></strong>) | <strong>1965:</strong> Insulin bò (<strong><span class="zh-text">牛胰岛素</span></strong>).</li>
+                                        <li>• <strong>1967:</strong> Bom khinh khí (<strong><span class="zh-text">第一颗氢弹</span></strong>) | <strong>1970:</strong> Vệ tinh Đông Phương Hồng 1 (<strong><span class="zh-text">“东方红一号”</span></strong>).</li>
+                                        <li>• <strong>1981:</strong> GS Vương Tuyển (<strong><span class="zh-text">王选</span></strong>) chế tạo máy sắp chữ laser chữ Hán.</li>
+                                        <li>• <strong>1988:</strong> Insulin người tái tổ hợp gen | <strong>1991:</strong> Nhà máy điện hạt nhân đầu tiên (<strong><span class="zh-text">第一座核电站</span></strong>) | <strong>2011:</strong> Thiên Cung 1 (<strong><span class="zh-text">“天宫一号”</span></strong>).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        insight: '<strong>3 bẫy hay gặp ở Chương 7:</strong><br>1. Lăng mộ Tần Thủy Hoàng ở Tây An thuộc <strong>tỉnh Thiểm Tây (<span class="zh-text">陕西省</span>)</strong>, không phải Giang Tây.<br>2. Kỹ thuật làm giấy truyền sang Nhật thế kỷ 7, Ả Rập thế kỷ 8, Châu Âu thế kỷ 12.<br>3. Lúa lai (<strong><span class="zh-text">杂交水稻</span></strong>) được gọi là <strong>"Cuộc cách mạng xanh lần thứ hai" (<span class="zh-text">“第二次绿色革命”</span>)</strong>.'
+                    }
+                ],
+                relatedIds: [25, 26, 27, 28, 29, 30, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 112, 113, 114, 115]
+            }
+        ];
+
+        // ================= APPLICATION STATE =================
+        let appState = {
+            mode: 'study',
+            questions: [],
+            currentIndex: 0,
+            userAnswers: {},
+            flags: {},
+            instantFeedback: true,
+            timerInterval: null,
+            secondsRemaining: 0,
+            totalSeconds: 0,
+            mistakes: JSON.parse(localStorage.getItem('cn_study_mistakes') || '[]'),
+            activeKnowledgeTopic: 'all'
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateMistakesUI();
+            renderKnowledgeHub();
+        });
+
+        // ================= VIEW NAVIGATION =================
+        function switchView(viewName) {
+            ['home', 'knowledge', 'workspace', 'result'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+            const baseNav = 'px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 text-red-50 transition flex items-center gap-1.5';
+            const activeNav = 'px-3 py-2 rounded-lg text-sm font-medium bg-white/20 text-white transition flex items-center gap-1.5';
+
+            document.getElementById('nav-home').className = viewName === 'home' ? activeNav : baseNav;
+            document.getElementById('nav-knowledge').className = viewName === 'knowledge' ? activeNav : baseNav;
+
+            if (viewName === 'home' || viewName === 'knowledge') {
+                stopTimer();
+                if (viewName === 'home') updateMistakesUI();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // ================= DEEP UNDERSTANDING LECTURE HUB =================
+        function renderKnowledgeHub() {
+            const tabsContainer = document.getElementById('knowledge-tabs');
+            const allTabBtn = `
+                <button onclick="selectKnowledgeTopic('all')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 ${appState.activeKnowledgeTopic === 'all' ? 'bg-red-700 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                    <i data-lucide="book-open" class="w-4 h-4"></i> Tất cả 7 chương
+                </button>
+            `;
+            const topicBtns = KNOWLEDGE_TOPICS.map(t => `
+                <button onclick="selectKnowledgeTopic('${t.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 ${appState.activeKnowledgeTopic === t.id ? 'bg-red-700 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                    <i data-lucide="${t.icon}" class="w-4 h-4"></i> ${t.title.split(':')[0]}
+                </button>
+            `).join('');
+
+            tabsContainer.innerHTML = allTabBtn + topicBtns;
+            filterKnowledge();
+        }
+
+        function selectKnowledgeTopic(topicId) {
+            appState.activeKnowledgeTopic = topicId;
+            renderKnowledgeHub();
+        }
+
+        function filterKnowledge() {
+            const query = (document.getElementById('knowledge-search')?.value || '').trim().toLowerCase();
+            const contentContainer = document.getElementById('knowledge-content');
+
+            const topicsToRender = appState.activeKnowledgeTopic === 'all'
+                ? KNOWLEDGE_TOPICS
+                : KNOWLEDGE_TOPICS.filter(t => t.id === appState.activeKnowledgeTopic);
+
+            let html = '';
+
+            topicsToRender.forEach(topic => {
+                const filteredSections = topic.sections.filter(sec => {
+                    if (!query) return true;
+                    const plainText = (sec.title + ' ' + sec.mechanism + ' ' + sec.visualHtml + ' ' + sec.insight + ' ' + topic.title + ' ' + topic.bigPicture).replace(/<[^>]*>/g, ' ').toLowerCase();
+                    return plainText.includes(query);
+                });
+
+                if (filteredSections.length === 0) return;
+
+                html += `
+                    <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                        <!-- Chapter Banner -->
+                        <div class="bg-gradient-to-r from-red-900 via-red-800 to-slate-900 text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="max-w-3xl">
+                                <div class="flex items-center gap-2.5 mb-2">
+                                    <div class="p-2 bg-amber-400/20 text-amber-300 rounded-xl">
+                                        <i data-lucide="${topic.icon}" class="w-5 h-5"></i>
+                                    </div>
+                                    <h3 class="text-xl sm:text-2xl font-bold tracking-tight">${topic.title}</h3>
+                                </div>
+                                <p class="text-sm text-red-100/90 leading-relaxed">${topic.subtitle}</p>
+                            </div>
+                            <button onclick="practiceTopic('${topic.id}')" class="px-5 py-3 bg-amber-400 hover:bg-amber-300 text-red-950 font-bold rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shrink-0 self-start md:self-center shadow-md">
+                                <i data-lucide="play-circle" class="w-4 h-4"></i> Làm ${topic.relatedIds.length} câu thực hành
+                            </button>
+                        </div>
+
+                        <!-- Big Picture Box -->
+                        <div class="bg-amber-50/90 border-b border-amber-200/80 p-5 sm:px-8 sm:py-5">
+                            <div class="flex items-start gap-3">
+                                <div class="p-2 bg-amber-200/70 text-amber-900 rounded-xl shrink-0 mt-0.5">
+                                    <i data-lucide="compass" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">Bức tranh toàn cảnh (Nắm cốt lõi giáo trình trước khi đọc chi tiết)</div>
+                                    <p class="text-sm sm:text-base text-slate-800 leading-relaxed">${topic.bigPicture}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Narrative Sections -->
+                        <div class="p-6 sm:p-8 space-y-8 divide-y divide-slate-100">
+                            ${filteredSections.map((sec, index) => `
+                                <section class="${index > 0 ? 'pt-8' : ''}">
+                                    <h4 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2.5">
+                                        <span class="w-2.5 h-6 rounded-full bg-red-700 inline-block"></span>
+                                        ${sec.title}
+                                    </h4>
+                                    <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/70 mb-3">
+                                        <span class="font-bold text-slate-800">Quy luật / Cơ chế:</span> ${sec.mechanism}
+                                    </p>
+                                    <div>
+                                        ${sec.visualHtml}
+                                    </div>
+                                    <!-- Insight / Logic Takeaway -->
+                                    <div class="mt-4 p-4 rounded-2xl bg-blue-50/80 border border-blue-200/80 flex items-start gap-3">
+                                        <i data-lucide="lightbulb" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+                                        <div class="text-xs sm:text-sm text-blue-950 leading-relaxed">
+                                            <span class="font-bold text-blue-800">Chốt tư duy & Tránh bẫy đề: </span>${sec.insight}
+                                        </div>
+                                    </div>
+                                </section>
+                            `).join('')}
+                        </div>
+
+                        <!-- Bottom Practice CTA -->
+                        <div class="bg-slate-50 px-6 py-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                            <span class="text-xs text-slate-500 font-medium">Đã đọc xong ${topic.title.split(':')[0]}? Kiểm tra ngay mức độ hiểu bài của bạn:</span>
+                            <button onclick="practiceTopic('${topic.id}')" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold rounded-xl transition flex items-center gap-1.5">
+                                Luyện tập ${topic.relatedIds.length} câu thuộc chương này <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            });
+
+            if (!html) {
+                html = `
+                    <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+                        <p class="text-slate-500 text-sm">Không tìm thấy nội dung bài giảng phù hợp với từ khóa "<span class="font-bold text-slate-800">${query}</span>".</p>
+                    </div>
+                `;
+            }
+
+            contentContainer.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function practiceTopic(topicId) {
+            const topic = KNOWLEDGE_TOPICS.find(t => t.id === topicId);
+            if (!topic) return;
+
+            const filtered = QUESTION_BANK.filter(q => topic.relatedIds.includes(q.id));
+            stopTimer();
+            appState.mode = 'study';
+            appState.questions = filtered;
+            appState.currentIndex = 0;
+            appState.userAnswers = {};
+            appState.flags = {};
+            appState.instantFeedback = document.getElementById('instant-feedback-toggle').checked;
+
+            const badge = document.getElementById('mode-badge');
+            badge.textContent = 'LUYỆN THEO CHƯƠNG';
+            badge.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md bg-amber-100 text-amber-900';
+            document.getElementById('workspace-title').textContent = `${topic.title.split('(')[0].trim()} (${filtered.length} câu)`;
+            document.getElementById('study-tools').classList.remove('hidden');
+            document.getElementById('exam-timer-box').classList.add('hidden');
+            document.getElementById('exam-timer-box').classList.remove('flex');
+            document.getElementById('submit-exam-btn').classList.add('hidden');
+
+            switchView('workspace');
+            renderWorkspace();
+        }
+
+        function updateMistakesUI() {
+            const card = document.getElementById('mistakes-card');
+            const countSpan = document.getElementById('mistake-count');
+            if (appState.mistakes.length > 0) {
+                card.classList.remove('hidden');
+                countSpan.textContent = appState.mistakes.length;
+            } else {
+                card.classList.add('hidden');
+            }
+        }
+
+        function clearMistakes() {
+            appState.mistakes = [];
+            localStorage.setItem('cn_study_mistakes', '[]');
+            updateMistakesUI();
+        }
+
+        function recordMistake(qId, isCorrect) {
+            if (!isCorrect) {
+                if (!appState.mistakes.includes(qId)) {
+                    appState.mistakes.push(qId);
+                    localStorage.setItem('cn_study_mistakes', JSON.stringify(appState.mistakes));
+                }
+            } else {
+                if (appState.mode === 'study') {
+                    appState.mistakes = appState.mistakes.filter(id => id !== qId);
+                    localStorage.setItem('cn_study_mistakes', JSON.stringify(appState.mistakes));
+                }
+            }
+        }
+
+        // ================= STUDY MODE =================
+        function startStudyMode(category) {
+            let filtered = [];
+            let title = '';
+
+            if (category === 'all') {
+                filtered = [...QUESTION_BANK];
+                title = 'Toàn bộ đề cương (124 câu)';
+            } else if (category === 'tf') {
+                filtered = QUESTION_BANK.filter(q => q.type === 'tf');
+                title = 'Phần 1: Đúng / Sai (Câu 1 – 30)';
+            } else if (category === 'mc') {
+                filtered = QUESTION_BANK.filter(q => q.type === 'mc');
+                title = 'Phần 2: Trắc nghiệm (Câu 31 – 85)';
+            } else if (category === 'match') {
+                filtered = QUESTION_BANK.filter(q => q.type === 'match');
+                title = 'Phần 3: Nối cột (Câu 86 – 115)';
+            } else if (category === 'fill') {
+                filtered = QUESTION_BANK.filter(q => q.type === 'fill');
+                title = 'Phần 4: Điền khuyết (Câu 116 – 127)';
+            } else if (category === 'mistakes') {
+                filtered = QUESTION_BANK.filter(q => appState.mistakes.includes(q.id));
+                title = `Ôn tập câu hay sai (${filtered.length} câu)`;
+            }
+
+            if (filtered.length === 0) {
+                switchView('home');
+                return;
+            }
+
+            stopTimer();
+            appState.mode = 'study';
+            appState.questions = filtered;
+            appState.currentIndex = 0;
+            appState.userAnswers = {};
+            appState.flags = {};
+            appState.instantFeedback = document.getElementById('instant-feedback-toggle').checked;
+
+            const badge = document.getElementById('mode-badge');
+            badge.textContent = 'CHẾ ĐỘ ÔN TẬP';
+            badge.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md bg-blue-100 text-blue-800';
+            document.getElementById('workspace-title').textContent = title;
+            document.getElementById('study-tools').classList.remove('hidden');
+            document.getElementById('exam-timer-box').classList.add('hidden');
+            document.getElementById('exam-timer-box').classList.remove('flex');
+            document.getElementById('submit-exam-btn').classList.add('hidden');
+
+            switchView('workspace');
+            renderWorkspace();
+        }
+
+        function toggleInstantFeedback() {
+            appState.instantFeedback = document.getElementById('instant-feedback-toggle').checked;
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        // ================= EXAM MODE =================
+        function openExamSetup() {
+            const modal = document.getElementById('modal-exam-setup');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startSimulatedExam() {
+            const preset = document.querySelector('input[name="exam-preset"]:checked').value;
+            const shouldShuffle = document.getElementById('shuffle-questions').checked;
+            closeModal('modal-exam-setup');
+
+            let examQuestions = [];
+            let durationMinutes = 45;
+            let title = '';
+
+            if (preset === 'standard') {
+                const tf = shuffleArray(QUESTION_BANK.filter(q => q.type === 'tf')).slice(0, 10);
+                const mc = shuffleArray(QUESTION_BANK.filter(q => q.type === 'mc')).slice(0, 20);
+                const match = shuffleArray(QUESTION_BANK.filter(q => q.type === 'match')).slice(0, 6);
+                const fill = shuffleArray(QUESTION_BANK.filter(q => q.type === 'fill')).slice(0, 4);
+                examQuestions = [...tf, ...mc, ...match, ...fill];
+                durationMinutes = 45;
+                title = 'Đề thi Chuẩn Tổng Hợp (40 câu)';
+            } else if (preset === 'quick') {
+                examQuestions = shuffleArray(QUESTION_BANK).slice(0, 20);
+                durationMinutes = 15;
+                title = 'Kiểm tra nhanh 15 phút (20 câu)';
+            } else {
+                examQuestions = [...QUESTION_BANK];
+                durationMinutes = 90;
+                title = 'Thi thử Toàn bộ Đề cương (124 câu)';
+            }
+
+            if (shouldShuffle) {
+                examQuestions = shuffleArray(examQuestions);
+            }
+
+            appState.mode = 'exam';
+            appState.questions = examQuestions;
+            appState.currentIndex = 0;
+            appState.userAnswers = {};
+            appState.flags = {};
+            appState.totalSeconds = durationMinutes * 60;
+            appState.secondsRemaining = appState.totalSeconds;
+
+            const badge = document.getElementById('mode-badge');
+            badge.textContent = 'PHÒNG THI MÔ PHỎNG';
+            badge.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md bg-red-100 text-red-800';
+            document.getElementById('workspace-title').textContent = title;
+            document.getElementById('study-tools').classList.add('hidden');
+            document.getElementById('exam-timer-box').classList.remove('hidden');
+            document.getElementById('exam-timer-box').classList.add('flex');
+            document.getElementById('submit-exam-btn').classList.remove('hidden');
+
+            switchView('workspace');
+            startTimer();
+            renderWorkspace();
+        }
+
+        function startTimer() {
+            stopTimer();
+            updateTimerDisplay();
+            appState.timerInterval = setInterval(() => {
+                appState.secondsRemaining--;
+                updateTimerDisplay();
+                if (appState.secondsRemaining <= 0) {
+                    stopTimer();
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (appState.timerInterval) {
+                clearInterval(appState.timerInterval);
+                appState.timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(appState.secondsRemaining / 60);
+            const secs = appState.secondsRemaining % 60;
+            document.getElementById('timer-display').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function openConfirmSubmitModal() {
+            const answered = countAnsweredQuestions();
+            const total = appState.questions.length;
+            const unanswered = total - answered;
+
+            document.getElementById('confirm-title').textContent = 'Nộp bài thi mô phỏng?';
+            document.getElementById('confirm-message').textContent = unanswered > 0
+                ? `Bạn mới hoàn thành ${answered}/${total} câu (còn ${unanswered} câu chưa làm). Bạn vẫn muốn nộp bài chứ?`
+                : `Bạn đã hoàn thành tất cả ${total}/${total} câu hỏi. Xác nhận nộp bài để chấm điểm?`;
+
+            const okBtn = document.getElementById('confirm-ok-btn');
+            okBtn.onclick = () => {
+                closeModal('modal-confirm');
+                submitExam();
+            };
+
+            const modal = document.getElementById('modal-confirm');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function confirmExitWorkspace() {
+            if (appState.mode === 'exam') {
+                document.getElementById('confirm-title').textContent = 'Thoát phòng thi?';
+                document.getElementById('confirm-message').textContent = 'Tiến trình bài thi hiện tại sẽ không được lưu. Bạn có chắc muốn thoát?';
+                const okBtn = document.getElementById('confirm-ok-btn');
+                okBtn.onclick = () => {
+                    closeModal('modal-confirm');
+                    switchView('home');
+                };
+                const modal = document.getElementById('modal-confirm');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                switchView('home');
+            }
+        }
+
+        function submitExam() {
+            stopTimer();
+            let correctCount = 0;
+            const total = appState.questions.length;
+
+            appState.questions.forEach(q => {
+                const isRight = evaluateQuestion(q);
+                if (isRight) {
+                    correctCount++;
+                } else {
+                    recordMistake(q.id, false);
+                }
+            });
+
+            const wrongCount = total - correctCount;
+            const score10 = ((correctCount / total) * 10).toFixed(2);
+            const elapsedSeconds = appState.totalSeconds - appState.secondsRemaining;
+            const mins = Math.floor(elapsedSeconds / 60);
+            const secs = elapsedSeconds % 60;
+
+            document.getElementById('res-score').textContent = score10;
+            document.getElementById('res-correct').textContent = `${correctCount}/${total}`;
+            document.getElementById('res-wrong').textContent = wrongCount;
+            document.getElementById('res-time').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            const badge = document.getElementById('result-icon-badge');
+            if (parseFloat(score10) >= 8.0) {
+                badge.className = 'w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4';
+            } else if (parseFloat(score10) >= 5.0) {
+                badge.className = 'w-20 h-20 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-4';
+            } else {
+                badge.className = 'w-20 h-20 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4';
+            }
+
+            switchView('result');
+        }
+
+        function reviewExamAnswers() {
+            appState.mode = 'review';
+            appState.currentIndex = 0;
+
+            const badge = document.getElementById('mode-badge');
+            badge.textContent = 'XEM LẠI BÀI THI';
+            badge.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md bg-purple-100 text-purple-800';
+            document.getElementById('exam-timer-box').classList.add('hidden');
+            document.getElementById('exam-timer-box').classList.remove('flex');
+            document.getElementById('submit-exam-btn').classList.add('hidden');
+
+            switchView('workspace');
+            renderWorkspace();
+        }
+
+        // ================= EVALUATION LOGIC =================
+        function isQuestionAnswered(q) {
+            const ans = appState.userAnswers[q.id];
+            if (ans === undefined || ans === null) return false;
+            if (q.type === 'match') {
+                return Array.isArray(ans) && ans.some(v => v !== '');
+            }
+            if (q.type === 'fill') {
+                return typeof ans === 'string' && ans.trim().length > 0;
+            }
+            return true;
+        }
+
+        function countAnsweredQuestions() {
+            return appState.questions.filter(q => isQuestionAnswered(q)).length;
+        }
+
+        function normalizeChinese(str) {
+            if (!str) return '';
+            return str.trim()
+                .replace(/\s+/g, '')
+                .replace(/；/g, ';')
+                .replace(/，/g, ',')
+                .replace(/[“”"']/g, '');
+        }
+
+        function evaluateQuestion(q) {
+            const userAns = appState.userAnswers[q.id];
+            if (!isQuestionAnswered(q)) return false;
+
+            if (q.type === 'tf' || q.type === 'mc') {
+                return userAns === q.ans;
+            } else if (q.type === 'match') {
+                if (!Array.isArray(userAns) || userAns.length !== q.ans.length) return false;
+                return q.ans.every((expected, idx) => userAns[idx] === expected);
+            } else if (q.type === 'fill') {
+                const normUser = normalizeChinese(userAns);
+                const normExpected = normalizeChinese(q.ans);
+                if (normUser === normExpected) return true;
+                if (q.altAns && Array.isArray(q.altAns)) {
+                    return q.altAns.some(alt => normalizeChinese(alt) === normUser);
+                }
+                return false;
+            }
+            return false;
+        }
+
+        // ================= RENDERING WORKSPACE =================
+        function renderWorkspace() {
+            document.getElementById('total-count').textContent = appState.questions.length;
+            document.getElementById('answered-count').textContent = countAnsweredQuestions();
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function navigateQuestion(delta) {
+            const nextIdx = appState.currentIndex + delta;
+            if (nextIdx >= 0 && nextIdx < appState.questions.length) {
+                appState.currentIndex = nextIdx;
+                renderCurrentQuestion();
+                renderPalette();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            appState.currentIndex = index;
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function toggleFlagCurrent() {
+            const q = appState.questions[appState.currentIndex];
+            appState.flags[q.id] = !appState.flags[q.id];
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function renderCurrentQuestion() {
+            const q = appState.questions[appState.currentIndex];
+            const container = document.getElementById('question-container');
+            const showFeedback = (appState.mode === 'review') || (appState.mode === 'study' && appState.instantFeedback && isQuestionAnswered(q));
+            const isCorrect = evaluateQuestion(q);
+
+            document.getElementById('prev-btn').disabled = appState.currentIndex === 0;
+            document.getElementById('next-btn').disabled = appState.currentIndex === appState.questions.length - 1;
+
+            const isFlagged = !!appState.flags[q.id];
+            const flagBtn = document.getElementById('flag-btn');
+            flagBtn.className = isFlagged
+                ? 'px-4 py-2.5 bg-amber-100 border border-amber-400 text-amber-900 font-semibold rounded-xl text-sm flex items-center gap-1.5 transition shadow-sm'
+                : 'px-4 py-2.5 bg-white border border-slate-300 hover:bg-amber-50 text-slate-700 font-medium rounded-xl text-sm flex items-center gap-1.5 transition shadow-sm';
+            document.getElementById('flag-btn-text').textContent = isFlagged ? 'Đã gắn cờ' : 'Đánh dấu xem lại';
+
+            const typeLabels = {
+                'tf': 'Đúng / Sai (判断题)',
+                'mc': 'Trắc nghiệm 4 lựa chọn (选择题)',
+                'match': 'Nối cột tương ứng (连线题)',
+                'fill': 'Điền khuyết (填空题)'
+            };
+
+            let html = `
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 bg-slate-900 text-white text-xs font-bold rounded-lg">
+                                Câu ${appState.currentIndex + 1} / ${appState.questions.length}
+                            </span>
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-lg">
+                                Mã đề cương: #${q.id}
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold text-red-700 bg-red-50 px-3 py-1 rounded-full">
+                            ${typeLabels[q.type]}
+                        </span>
+                    </div>
+            `;
+
+            if (q.type === 'tf') {
+                html += renderTFBody(q, showFeedback);
+            } else if (q.type === 'mc') {
+                html += renderMCBody(q, showFeedback);
+            } else if (q.type === 'match') {
+                html += renderMatchBody(q, showFeedback);
+            } else if (q.type === 'fill') {
+                html += renderFillBody(q, showFeedback);
+            }
+
+            html += `</div>`;
+
+            if (showFeedback) {
+                html += renderFeedbackBox(q, isCorrect);
+            }
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function renderTFBody(q, showFeedback) {
+            const userAns = appState.userAnswers[q.id];
+            const opts = [
+                { key: 'A', label: 'A. 对 (Đúng)' },
+                { key: 'B', label: 'B. 错 (Sai)' }
+            ];
+
+            let html = `<p class="zh-text text-lg sm:text-xl font-medium text-slate-900 leading-relaxed mb-6">${q.q}</p>`;
+            html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">`;
+
+            opts.forEach(opt => {
+                let btnClass = 'border-slate-200 hover:border-red-400 hover:bg-slate-50 text-slate-800';
+                let iconHtml = '';
+
+                if (showFeedback) {
+                    if (opt.key === q.ans) {
+                        btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold ring-2 ring-emerald-500/20';
+                        iconHtml = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>`;
+                    } else if (userAns === opt.key && opt.key !== q.ans) {
+                        btnClass = 'border-rose-500 bg-rose-50 text-rose-900 font-bold';
+                        iconHtml = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600"></i>`;
+                    } else {
+                        btnClass = 'border-slate-200 opacity-60 text-slate-600';
+                    }
+                } else if (userAns === opt.key) {
+                    btnClass = 'border-red-600 bg-red-50/70 text-red-950 font-bold ring-2 ring-red-600/20';
+                }
+
+                const disabledAttr = (appState.mode === 'review') ? 'disabled' : '';
+                html += `
+                    <button ${disabledAttr} onclick="selectSingleOption(${q.id}, '${opt.key}')" class="p-4 rounded-xl border-2 text-left transition flex items-center justify-between ${btnClass}">
+                        <span class="zh-text text-base">${opt.label}</span>
+                        ${iconHtml}
+                    </button>
+                `;
+            });
+
+            html += `</div>`;
+            return html;
+        }
+
+        function renderMCBody(q, showFeedback) {
+            const userAns = appState.userAnswers[q.id];
+            let html = `<p class="zh-text text-lg sm:text-xl font-medium text-slate-900 leading-relaxed mb-6">${q.q}</p>`;
+            html += `<div class="space-y-3">`;
+
+            ['A', 'B', 'C', 'D'].forEach(key => {
+                let btnClass = 'border-slate-200 hover:border-red-400 hover:bg-slate-50 text-slate-800';
+                let badgeClass = 'bg-slate-100 text-slate-700';
+                let iconHtml = '';
+
+                if (showFeedback) {
+                    if (key === q.ans) {
+                        btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold ring-2 ring-emerald-500/20';
+                        badgeClass = 'bg-emerald-600 text-white';
+                        iconHtml = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>`;
+                    } else if (userAns === key && key !== q.ans) {
+                        btnClass = 'border-rose-500 bg-rose-50 text-rose-950 font-semibold';
+                        badgeClass = 'bg-rose-600 text-white';
+                        iconHtml = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>`;
+                    } else {
+                        btnClass = 'border-slate-200 opacity-65 text-slate-600';
+                    }
+                } else if (userAns === key) {
+                    btnClass = 'border-red-600 bg-red-50/70 text-red-950 font-semibold ring-2 ring-red-600/20';
+                    badgeClass = 'bg-red-700 text-white';
+                }
+
+                const disabledAttr = (appState.mode === 'review') ? 'disabled' : '';
+                html += `
+                    <button ${disabledAttr} onclick="selectSingleOption(${q.id}, '${key}')" class="w-full p-3.5 sm:p-4 rounded-xl border-2 text-left transition flex items-center justify-between gap-3 ${btnClass}">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badgeClass}">${key}</span>
+                            <span class="zh-text text-base">${q.options[key]}</span>
+                        </div>
+                        ${iconHtml}
+                    </button>
+                `;
+            });
+
+            html += `</div>`;
+            return html;
+        }
+
+        function renderMatchBody(q, showFeedback) {
+            const currentAns = appState.userAnswers[q.id] || ['', '', '', '', ''];
+            const disabledAttr = (appState.mode === 'review') ? 'disabled' : '';
+
+            let html = `<p class="text-base sm:text-lg font-bold text-slate-900 mb-4">${q.title}</p>`;
+            html += `<div class="space-y-3">`;
+
+            q.left.forEach((leftItem, idx) => {
+                const selectedVal = currentAns[idx] || '';
+                const expectedVal = q.ans[idx];
+                let rowStyle = 'bg-slate-50 border-slate-200';
+
+                if (showFeedback) {
+                    if (selectedVal === expectedVal) {
+                        rowStyle = 'bg-emerald-50 border-emerald-400';
+                    } else {
+                        rowStyle = 'bg-rose-50 border-rose-400';
+                    }
+                }
+
+                html += `
+                    <div class="p-3 rounded-xl border ${rowStyle} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="zh-text font-semibold text-slate-800 text-sm sm:text-base sm:w-2/5">${leftItem}</div>
+                        <div class="sm:w-3/5 flex items-center gap-2">
+                            <select ${disabledAttr} onchange="selectMatchOption(${q.id}, ${idx}, this.value)" class="zh-text w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-800 focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                                <option value="">-- Chọn đáp án nối --</option>
+                                ${['A', 'B', 'C', 'D', 'E'].map(letter => `
+                                    <option value="${letter}" ${selectedVal === letter ? 'selected' : ''}>
+                                        ${letter}. ${q.right[letter]}
+                                    </option>
+                                `).join('')}
+                            </select>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            if (appState.mode === 'study' && appState.instantFeedback && !showFeedback) {
+                html += `
+                    <div class="mt-4 flex justify-end">
+                        <button onclick="forceCheckMatch(${q.id})" class="px-4 py-2 bg-red-700 hover:bg-red-800 text-white text-sm font-semibold rounded-xl transition">
+                            Kiểm tra đáp án nối cột
+                        </button>
+                    </div>
+                `;
+            }
+
+            return html;
+        }
+
+        function renderFillBody(q, showFeedback) {
+            const userVal = appState.userAnswers[q.id] || '';
+            const disabledAttr = (appState.mode === 'review') ? 'disabled' : '';
+
+            let html = `<p class="zh-text text-lg sm:text-xl font-medium text-slate-900 leading-relaxed mb-5">${q.q}</p>`;
+
+            html += `
+                <div class="space-y-3">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Nhập từ khóa tiếng Trung (hoặc chọn gợi ý bên dưới):</label>
+                    <div class="flex gap-2">
+                        <input id="fill-input-${q.id}" type="text" ${disabledAttr} value="${userVal.replace(/"/g, '&quot;')}"
+                            oninput="updateFillInput(${q.id}, this.value)"
+                            placeholder="Nhập đáp án..."
+                            class="zh-text flex-1 p-3.5 border-2 border-slate-300 rounded-xl text-base font-semibold text-slate-900 focus:border-red-600 focus:outline-none">
+                        ${appState.mode === 'study' && appState.instantFeedback ? `
+                            <button onclick="submitFillInStudy(${q.id})" class="px-5 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-xl text-sm transition shrink-0">
+                                Kiểm tra
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            if (q.hints && appState.mode !== 'review') {
+                html += `
+                    <div class="mt-4">
+                        <span class="text-xs text-slate-500 font-medium block mb-2">Gợi ý chọn nhanh (hỗ trợ khi không có bộ gõ tiếng Trung):</span>
+                        <div class="flex flex-wrap gap-2">
+                            ${q.hints.map(hint => `
+                                <button type="button" onclick="pickFillHint(${q.id}, '${hint}')"
+                                    class="zh-text px-3 py-1.5 rounded-lg text-sm font-medium border transition ${userVal === hint ? 'bg-red-100 border-red-500 text-red-900 font-bold' : 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700'}">
+                                    ${hint}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            return html;
+        }
+
+        function renderFeedbackBox(q, isCorrect) {
+            let correctAnswerText = '';
+            if (q.type === 'tf') {
+                correctAnswerText = q.ans === 'A' ? 'A. 对 (Đúng)' : 'B. 错 (Sai)';
+            } else if (q.type === 'mc') {
+                correctAnswerText = `${q.ans}. ${q.options[q.ans]}`;
+            } else if (q.type === 'match') {
+                correctAnswerText = q.ans.map((letter, idx) => `${idx + 1}-${letter} (${q.right[letter]})`).join(' | ');
+            } else if (q.type === 'fill') {
+                correctAnswerText = q.ans;
+            }
+
+            return `
+                <div class="mt-6 p-4 rounded-2xl border ${isCorrect ? 'bg-emerald-50/90 border-emerald-300 text-emerald-950' : 'bg-rose-50/90 border-rose-300 text-rose-950'}">
+                    <div class="flex items-center gap-2 font-bold text-sm mb-1.5">
+                        ${isCorrect
+                            ? `<i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i> <span>Chính xác!</span>`
+                            : `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600"></i> <span>Chưa chính xác!</span>`
+                        }
+                    </div>
+                    <div class="text-sm zh-text">
+                        <span class="font-semibold">Đáp án đúng:</span> <span class="font-bold underline">${correctAnswerText}</span>
+                    </div>
+                    ${q.note ? `<p class="text-xs mt-2 pt-2 border-t border-black/10 opacity-95 leading-relaxed">${q.note}</p>` : ''}
+                </div>
+            `;
+        }
+
+        // ================= USER INTERACTION HANDLERS =================
+        function selectSingleOption(qId, optionKey) {
+            if (appState.mode === 'review') return;
+            appState.userAnswers[qId] = optionKey;
+
+            const q = appState.questions.find(item => item.id === qId);
+            if (appState.mode === 'study') {
+                recordMistake(qId, evaluateQuestion(q));
+            }
+
+            document.getElementById('answered-count').textContent = countAnsweredQuestions();
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function selectMatchOption(qId, rowIdx, val) {
+            if (appState.mode === 'review') return;
+            if (!Array.isArray(appState.userAnswers[qId])) {
+                appState.userAnswers[qId] = ['', '', '', '', ''];
+            }
+            appState.userAnswers[qId][rowIdx] = val;
+
+            const q = appState.questions.find(item => item.id === qId);
+            const allFilled = appState.userAnswers[qId].every(v => v !== '');
+
+            if (appState.mode === 'study' && allFilled) {
+                recordMistake(qId, evaluateQuestion(q));
+                renderCurrentQuestion();
+            }
+
+            document.getElementById('answered-count').textContent = countAnsweredQuestions();
+            renderPalette();
+        }
+
+        function forceCheckMatch(qId) {
+            const q = appState.questions.find(item => item.id === qId);
+            if (!Array.isArray(appState.userAnswers[qId])) {
+                appState.userAnswers[qId] = ['-', '-', '-', '-', '-'];
+            }
+            recordMistake(qId, evaluateQuestion(q));
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function updateFillInput(qId, val) {
+            if (appState.mode === 'review') return;
+            appState.userAnswers[qId] = val;
+            document.getElementById('answered-count').textContent = countAnsweredQuestions();
+            renderPalette();
+        }
+
+        function pickFillHint(qId, hintVal) {
+            if (appState.mode === 'review') return;
+            appState.userAnswers[qId] = hintVal;
+            const q = appState.questions.find(item => item.id === qId);
+            if (appState.mode === 'study') {
+                recordMistake(qId, evaluateQuestion(q));
+            }
+            document.getElementById('answered-count').textContent = countAnsweredQuestions();
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function submitFillInStudy(qId) {
+            const q = appState.questions.find(item => item.id === qId);
+            if (!appState.userAnswers[qId]) {
+                appState.userAnswers[qId] = ' ';
+            }
+            recordMistake(qId, evaluateQuestion(q));
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function renderPalette() {
+            const palette = document.getElementById('question-palette');
+            palette.innerHTML = appState.questions.map((q, idx) => {
+                const isCurrent = idx === appState.currentIndex;
+                const answered = isQuestionAnswered(q);
+                const flagged = !!appState.flags[q.id];
+
+                let btnClass = 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-transparent';
+
+                if (appState.mode === 'review' || (appState.mode === 'study' && appState.instantFeedback && answered)) {
+                    const correct = evaluateQuestion(q);
+                    btnClass = correct
+                        ? 'bg-emerald-500 text-white border-emerald-600'
+                        : 'bg-rose-500 text-white border-rose-600';
+                } else if (answered) {
+                    btnClass = 'bg-emerald-500 text-white border-emerald-600';
+                }
+
+                if (isCurrent) {
+                    btnClass += ' ring-2 ring-offset-1 ring-slate-900 font-extrabold';
+                }
+
+                return `
+                    <button onclick="jumpToQuestion(${idx})" class="relative h-9 rounded-lg border text-xs font-bold transition flex items-center justify-center ${btnClass}">
+                        ${idx + 1}
+                        ${flagged ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-400 border border-white rounded-full"></span>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>
